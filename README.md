@@ -25,7 +25,9 @@ npm run dev        # http://localhost:5173
 1. **Sign in.** Pick a demo account in the dashed "Prototype testing" box; it fills the shared demo password (`clarisk-demo`). Type a different password to see the errors: tries left, then a locked account.
 2. **Follow the flow, report to closure.** Employee reports → risk & compliance officer triages (with the AI suggestions) and assigns an investigator → investigator adds a corrective action → action owner submits evidence → reviewer approves → risk & compliance closes → executive monitors the dashboard.
 3. **Switch user** from the profile menu (your name, top right). It lists the people in the flow and marks who is next; it follows whoever you picked as investigator and owner.
-4. **Errors and access.** The profile menu also has *Try a restricted page*, *Fail the next save*, *Fail at each key step*, *Slow connection*, *Offline* and *Reset demo*.
+4. **Owner status and more time.** Open ACT-0021-2 (seeded as Blocked) as Amaka to see the flag, the reason and her notification. As an owner, use *Start work*, *Update status* (On track, At risk, Blocked) and *Request more time*; the reviewer decides from the same page.
+5. **Search.** Type at least 2 characters in the top search for suggestions; press Enter for all results.
+6. **Errors and access.** The profile menu also has *Try a restricted page*, *Fail the next save*, *Fail at each key step*, *Slow connection*, *Offline* and *Reset demo*.
 
 All of this is prototype-only and sits in dashed boxes so it isn't mistaken for product UI.
 
