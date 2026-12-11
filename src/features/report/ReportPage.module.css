@@ -234,8 +234,9 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--spacing-200);
-  margin: auto calc(-1 * var(--spacing-800)) calc(-1 * var(--spacing-400));
-  padding: var(--spacing-200) var(--spacing-800);
+  /* Bleeds to the edges of the content area: exactly its 32 px padding (D-168), so it never overruns the window. */
+  margin: auto calc(-1 * var(--spacing-400)) calc(-1 * var(--spacing-400));
+  padding: var(--spacing-200) var(--spacing-400);
   border-top: var(--border-width-thin) solid var(--border-divider);
   background: var(--surface-canvas);
 }
@@ -261,12 +262,6 @@
   display: none;
 }
 
-@media (max-width: 1279px) {
-  .bar {
-    margin: auto calc(-1 * var(--spacing-400)) calc(-1 * var(--spacing-300));
-    padding: var(--spacing-200) var(--spacing-400);
-  }
-}
 @media (max-width: 1023px) {
   .layout {
     grid-template-columns: minmax(0, 1fr);
