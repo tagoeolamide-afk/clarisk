@@ -67,7 +67,7 @@ export function SeverityBadge({ severity, size = 'md' }: { severity: Severity; s
   );
 }
 
-export type FlagKind = 'Overdue' | 'Waiting long' | 'Escalated' | 'Replied' | 'Recurring' | 'Own work' | 'None';
+export type FlagKind = 'Overdue' | 'Waiting long' | 'Escalated' | 'Replied' | 'Recurring' | 'Own work' | 'Blocked' | 'At risk' | 'None';
 
 const flagSpec: Record<FlagKind, { icon: IconName; tone: Tone; label: string }> = {
   Overdue: { icon: 'Clock', tone: 'error', label: 'Overdue' },
@@ -76,6 +76,9 @@ const flagSpec: Record<FlagKind, { icon: IconName; tone: Tone; label: string }> 
   Replied: { icon: 'Check', tone: 'success', label: 'Reply received' },
   Recurring: { icon: 'Repeat', tone: 'info', label: 'Recurring' },
   'Own work': { icon: 'User', tone: 'info', label: 'Your report' },
+  // The owner's working state on an action (D-187): set at any open stage, so a Flag, not a status.
+  Blocked: { icon: 'Ban', tone: 'error', label: 'Blocked' },
+  'At risk': { icon: 'Warning', tone: 'warning', label: 'At risk' },
   None: { icon: 'Clock', tone: 'neutral', label: 'Overdue · 0' },
 };
 

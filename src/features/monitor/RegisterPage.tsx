@@ -18,6 +18,7 @@ import { EscalateDialog } from '../incident/EscalateDialog';
 import { activeFilters, byUrgency, categories, inScope, periods, readScope, scopeKeys, severities } from './metrics';
 import { RequestUpdateDialog } from './RequestUpdateDialog';
 import s from './Monitor.module.css';
+import { WorkFlag } from '../actions/WorkStatus';
 
 const PAGE = 25;
 const statuses = ['Reported', 'In triage', 'Under investigation', 'Remediation', 'Pending closure', 'Closed'];
@@ -404,6 +405,11 @@ function OutstandingDialog({ i, onClose, onRequest }: { i: Incident; onClose: ()
       return { step: `Waiting for the reviewer, ${person(a.reviewerId).short}, to approve or return the evidence.`, detail: `Submitted ${formatTime(v.submittedAt, { year: false, time: false })}. Nothing is needed from the owner right now.` };
     if (a.status === 'Changes requested')
       return { step: 'Owner to submit a new version of the evidence.', detail: v?.decision?.reason ? `Returned ${formatTime(v.decision.at, { year: false, time: false })}: “${v.decision.reason}”` : '' };
+    // The owner's working state comes first: it is what the team needs to act on (D-187).
+    if (a.workState?.state === 'Blocked')
+      return { step: `Blocked. The owner needs: ${a.workState.needs}`, detail: `${person(a.workState.by).short}, ${formatTime(a.workState.at, { year: false, time: false })}: “${a.workState.reason}”` };
+    if (a.workState?.state === 'At risk')
+      return { step: 'At risk of missing the due date. Owner to finish the work and submit evidence.', detail: `${person(a.workState.by).short}, ${formatTime(a.workState.at, { year: false, time: false })}: “${a.workState.reason}”` };
     return {
       step: a.status === 'Not started' ? 'Owner to start the work and submit evidence.' : 'Owner to finish the work and submit evidence.',
       detail: [isOverdue(a, now) ? 'The owner and their head of department were notified when it became overdue.' : '', last ? `Last progress note, ${formatTime(last.at, { year: false, time: false })}: “${last.text}”` : 'No progress notes yet.'].filter(Boolean).join(' '),
@@ -474,6 +480,7 @@ function OutstandingDialog({ i, onClose, onRequest }: { i: Incident; onClose: ()
                   <dt className={`t-label-small-emphasized ${s.overline}`}>Status</dt>
                   <dd className={s.statusStack}>
                     <StatusPill status={a.status} detail={a.status === 'Evidence submitted' ? `v${a.evidence.length}` : undefined} />
+                    <WorkFlag a={a} />
                     {late ? <Flag flag="Overdue" label={`Overdue · ${plural(daysOverdue(a, now), 'day')}`} /> : due.tone === 'ok' && <span className={`t-label-small ${s.onTime}`}>On time</span>}
                   </dd>
                 </div>

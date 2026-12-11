@@ -90,7 +90,12 @@ const namedActions: Action[] = [
   action({ id: 'ACT-0036-2', incidentRef: 'INC-0036', title: 'Mask card numbers in every reporting export', ownerId: 'musa', reviewerId: 'amaka', dueDate: '2026-12-15', status: 'Not started', createdAt: '2026-11-17T12:40' }),
   action({ id: 'ACT-0034-1', incidentRef: 'INC-0034', title: 'Enforce dual control at the end-of-day vault count', ownerId: 'emeka', reviewerId: 'ngozi', dueDate: '2026-12-18', status: 'In progress', createdAt: '2026-11-12T11:30' }),
   action({ id: 'ACT-0021-1', incidentRef: 'INC-0021', title: 'Take ATM 2 out of service until the reader is fixed', ownerId: 'fatima', reviewerId: 'amaka', dueDate: '2026-10-10', status: 'Approved', createdAt: '2026-10-08T16:30', evidence: [{ v: 1, files: [{ name: 'atm2-out-of-service.jpg', size: 640_000, addedBy: 'fatima', addedAt: '2026-10-09T10:00' }], note: 'ATM 2 switched off and signed.', submittedBy: 'fatima', submittedAt: '2026-10-09T10:00', decision: { type: 'approved', by: 'amaka', at: '2026-10-09T15:00' } }] }),
-  action({ id: 'ACT-0021-2', incidentRef: 'INC-0021', title: 'Replace the card reader on Branch 04 ATM 2', description: 'Owner to finish the replacement and submit evidence.', ownerId: 'musa', reviewerId: 'amaka', dueDate: '2026-11-30', status: 'In progress', createdAt: '2026-10-12T10:30', notes: [{ at: '2026-11-28T16:00', by: 'musa', text: 'Part on order from supplier.' }] }),
+  action({ id: 'ACT-0021-2', incidentRef: 'INC-0021', title: 'Replace the card reader on Branch 04 ATM 2', description: 'Owner to finish the replacement and submit evidence.', ownerId: 'musa', reviewerId: 'amaka', dueDate: '2026-11-30', status: 'In progress', createdAt: '2026-10-12T10:30', notes: [
+      { at: '2026-11-28T16:00', by: 'musa', text: 'Part on order from supplier.' },
+      { at: '2026-12-01T09:15', by: 'musa', kind: 'state', text: 'Marked Blocked: The supplier has not delivered the replacement reader. Needs: Procurement to chase the supplier, or approval to use the spare reader from Branch 07.' },
+    ],
+    // D-187: shows a blocked action in the register, Actions list and dashboard.
+    workState: { state: 'Blocked', reason: 'The supplier has not delivered the replacement reader.', needs: 'Procurement to chase the supplier, or approval to use the spare reader from Branch 07.', by: 'musa', at: '2026-12-01T09:15' } }),
   action({ id: 'ACT-0021-3', incidentRef: 'INC-0021', title: 'Update the ATM fault escalation guide', ownerId: 'fatima', reviewerId: 'amaka', dueDate: '2026-12-12', status: 'Not started', createdAt: '2026-10-12T10:40' }),
 ];
 

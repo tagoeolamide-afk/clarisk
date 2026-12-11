@@ -404,3 +404,47 @@
 .anchor {
   scroll-margin-top: calc(var(--layout-topbar-height) + var(--spacing-200));
 }
+
+/* Work status card (D-187) */
+.workState {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-100);
+}
+.onTrack {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-050);
+  margin: 0;
+  color: var(--status-success-text);
+}
+.workLines {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-100);
+  margin: 0;
+}
+.workLines dd {
+  margin: 2px 0 0;
+}
+.pendingTime {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--spacing-050);
+  margin: 0;
+  color: var(--text-secondary);
+}
+.pendingTime svg {
+  flex: none;
+  margin-top: 2px;
+}
+.blockLine {
+  display: block;
+}
+.alertActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-100);
+  margin-top: var(--spacing-100);
+}

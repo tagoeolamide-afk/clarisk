@@ -111,6 +111,33 @@ test('report to closure, with errors and restricted pages', async ({ page }) => 
   await expect(page.getByRole('main')).toContainText('Investigation details are only shown to the investigation team');
   await expect(page.getByRole('tab', { name: 'Investigation' })).toHaveCount(0);
   await page.goBack();
+  // D-187: the owner starts the work, marks it Blocked, then asks for more time.
+  await page.getByRole('button', { name: 'Start work' }).click();
+  await expect(page.getByRole('main')).toContainText('In progress');
+  await page.getByRole('button', { name: 'Update status' }).click();
+  const ws = page.getByRole('dialog', { name: 'Update status · ACT-0042-1' });
+  await ws.getByRole('radio', { name: /^Blocked/ }).check();
+  await ws.getByRole('button', { name: 'Update status' }).click();
+  await expect(ws.getByText('Say what is blocking the work')).toBeVisible();
+  await ws.getByRole('textbox', { name: /What’s blocking it/ }).fill('The switch vendor has not given us change access yet.');
+  await ws.getByRole('textbox', { name: /What do you need/ }).fill('Change access from the vendor, approved by IT Security.');
+  await clean(page);
+  await ws.getByRole('button', { name: 'Update status' }).click();
+  await expect(ws).toBeHidden();
+  await expect(page.getByRole('main').getByText('Blocked').first()).toBeVisible();
+  await page.getByRole('button', { name: 'Request more time' }).click();
+  const mt = page.getByRole('dialog', { name: 'Request more time · ACT-0042-1' });
+  await mt.getByRole('textbox', { name: /New due date/ }).fill('11 Dec 2026');
+  await mt.getByRole('textbox', { name: /New due date/ }).press('Tab');
+  await mt.getByRole('textbox', { name: /Why do you need more time/ }).fill('Vendor access arrives on 10 Dec.');
+  await clean(page);
+  await mt.getByRole('button', { name: 'Send request' }).click();
+  await expect(mt).toBeHidden();
+  await expect(page.getByRole('main')).toContainText('More time requested');
+  await page.getByRole('button', { name: 'Update status' }).click();
+  await ws.getByRole('radio', { name: /^On track/ }).check();
+  await ws.getByRole('button', { name: 'Update status' }).click();
+  await expect(ws).toBeHidden();
   await page.locator('input[type=file]').first().setInputFiles({ name: 'config-restored.png', mimeType: 'image/png', buffer: Buffer.from('demo') });
   await page.getByRole('button', { name: 'Submit evidence' }).click();
   await expect(page.getByText(/ kept|wasn’t/).first()).toBeVisible();
@@ -124,6 +151,14 @@ test('report to closure, with errors and restricted pages', async ({ page }) => 
   // ── 5. The reviewer approves; the risk officer closes (TC04, TC05). ──
   await switchTo(page, 'Ngozi Uche');
   await expect(page).toHaveURL(/\/actions\/ACT-0042-1/);
+  // D-187: the reviewer decides on the request for more time.
+  await page.getByRole('button', { name: 'Decide on the request' }).click();
+  const dm = page.getByRole('dialog', { name: 'More time for ACT-0042-1?' });
+  await dm.getByRole('radio', { name: /^Move the due date/ }).check();
+  await clean(page);
+  await dm.getByRole('button', { name: 'Save decision' }).click();
+  await expect(dm).toBeHidden();
+  await expect(page.getByRole('main')).toContainText('Due 11 Dec 2026');
   await page.getByRole('button', { name: 'Review evidence' }).click();
   const review = page.getByRole('dialog', { name: 'Review evidence · ACT-0042-1' });
   for (const g of await review.getByRole('group').filter({ has: page.getByRole('button', { name: 'Met', exact: true }) }).all()) await g.getByRole('button', { name: 'Met', exact: true }).click();

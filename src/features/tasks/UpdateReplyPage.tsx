@@ -13,6 +13,7 @@ import { useDb, useDemo, useNow } from '../../store/demo';
 import { useCurrentPerson } from '../../store/session';
 import { AccessRestricted } from '../access/AccessRestricted';
 import s from './Tasks.module.css';
+import { WorkFlag } from '../actions/WorkStatus';
 
 export const delayReasons = ['Waiting on a supplier', 'Staff capacity', 'Waiting on another team', 'Scope changed', 'Other'];
 const words = ['none', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
@@ -128,6 +129,7 @@ function Reply({ id }: { id: string }) {
                 <Td type="badge">
                   <span className={s.statusCell}>
                     <StatusPill status={a.status} />
+                    <WorkFlag a={a} />
                     {isOverdue(a, now) && <Flag flag="Overdue" label={`Overdue · ${daysOverdue(a, now)} days`} />}
                   </span>
                 </Td>

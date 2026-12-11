@@ -17,6 +17,7 @@ import { useCurrentPerson } from '../../store/session';
 import { dueRelative, dueText } from './actions';
 import { ReviewPanel } from './ReviewPanel';
 import { Version } from './Version';
+import { MoreTimeDecision, MoreTimeModal, MoreTimeOutcome, WorkFlag, WorkStatusCard, workable } from './WorkStatus';
 import s from './Actions.module.css';
 
 /** The owner's personal tick list: "this list is just for you" (kept for the session, never shared). */
@@ -31,6 +32,7 @@ export function ActionPage() {
   const now = useNow();
   const me = useCurrentPerson();
   const heading = useRef<HTMLHeadingElement>(null);
+  const [askTime, setAskTime] = useState(false);
   const a = db.actions[id];
   // ?do=submit or ?do=progress (from My tasks' next-step buttons) opens the page at that section.
   const goTo = params.get('do');
@@ -69,6 +71,7 @@ export function ActionPage() {
               {a.title}
             </h1>
             <StatusPill status={a.status} detail={a.status === 'Evidence submitted' ? `v${a.evidence.length}` : undefined} />
+            <WorkFlag a={a} />
             <span className={`t-label-small ${s.chip} ${due.tone === 'overdue' ? s.chipLate : ''}`}>
               <Icon name="Clock" size={14} /> {due.text}
             </span>
@@ -91,6 +94,8 @@ export function ActionPage() {
           “{last.decision.reason}” {isOwner ? `Submit a new version below. Version ${last.v} stays in the history.` : `Waiting for ${owner.short} to submit version ${last.v + 1}.`}
         </Alert>
       )}
+      {canDecide && <MoreTimeDecision a={a} />}
+      {isOwner && <MoreTimeOutcome a={a} />}
       {a.status === 'Approved' && last?.decision?.type === 'approved' && (
         <Alert status="success" title={`Approved by ${person(last.decision.by).short} · ${formatTime(last.decision.at, { year: false })}`}>
           {last.decision.reason ? `“${last.decision.reason}” ` : ''}Nothing more to do on this action.
@@ -103,6 +108,7 @@ export function ActionPage() {
 
       <div className={s.body}>
         <div className={s.main}>
+          {workable(a) && <WorkStatusCard a={a} isOwner={isOwner} />}
           <Card title="What to do">
             <p className="t-body-medium">{a.description || a.title}</p>
             <p className={`t-body-small ${s.muted} ${s.small}`}>
@@ -168,16 +174,21 @@ export function ActionPage() {
               </div>
             </dl>
             {/* Outside the <dl>: it holds only term and value pairs. */}
-            {isOwner && isOpenAction(a) && (
+            {isOwner && workable(a) && (
               <div className={s.divider}>
-                <button
-                  type="button"
-                  className={`t-label-medium ${s.linkBtn}`}
-                  onClick={() => toast({ status: 'info', message: `Demo: due-date requests aren’t part of this prototype. Ask ${reviewer.name} directly.` })}
-                >
-                  Request more time
-                </button>
-                <p className={`t-body-small ${s.muted}`}>Only the reviewer can change the due date.</p>
+                {a.timeRequest && !a.timeRequest.decision ? (
+                  <p className={`t-body-small ${s.muted}`}>
+                    More time requested ({formatTime(a.timeRequest.proposedDue, { time: false })}). Waiting for {reviewer.short}.
+                  </p>
+                ) : (
+                  <>
+                    <button type="button" className={`t-label-medium ${s.linkBtn}`} onClick={() => setAskTime(true)}>
+                      Request more time
+                    </button>
+                    <p className={`t-body-small ${s.muted}`}>The reviewer decides on a new due date.</p>
+                  </>
+                )}
+                <MoreTimeModal a={a} open={askTime} onOpenChange={setAskTime} />
               </div>
             )}
           </Card>

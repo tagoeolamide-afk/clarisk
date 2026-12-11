@@ -117,8 +117,24 @@ export type Action = {
   createdAt: string;
   createdBy: string;
   evidence: EvidenceVersion[];
-  notes: { at: string; by: string; text: string }[];
+  /** kind marks entries written by a working-state change or a due-date request, so the timeline can label them. */
+  notes: { at: string; by: string; text: string; kind?: 'state' | 'time' }[];
   rejectReason?: string;
+  /** The owner's own view of how the work is going (D-187). Not a lifecycle status: it can be set at any open stage. */
+  workState?: { state: WorkState; reason?: string; needs?: string; by: string; at: string };
+  /** A request to move the due date. The date changes only when the reviewer approves it (D-187). */
+  timeRequest?: TimeRequest;
+  /** The first due date, kept when an extension is approved. */
+  originalDueDate?: string;
+};
+
+export type WorkState = 'On track' | 'At risk' | 'Blocked';
+export type TimeRequest = {
+  proposedDue: string;
+  reason: string;
+  by: string;
+  at: string;
+  decision?: { approved: boolean; comment?: string; by: string; at: string };
 };
 
 export type AuditType =
@@ -140,6 +156,10 @@ export type AuditType =
   | 'ai.rejected'
   | 'action.created'
   | 'action.progress_updated'
+  | 'action.started'
+  | 'action.work_state_changed'
+  | 'action.more_time_requested'
+  | 'action.more_time_decided'
   | 'evidence.submitted'
   | 'evidence.returned'
   | 'action.approved'

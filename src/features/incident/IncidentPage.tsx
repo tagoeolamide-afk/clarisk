@@ -492,6 +492,10 @@ function describe(e: AuditEvent) {
   const fixed = fixedTitle[e.type];
   if (fixed) return { title: fixed, detail: e.summary === fixed ? '' : e.summary };
   if (e.type === 'action.progress_updated') return { title: `${e.actionId} progress note`, detail: e.summary };
+  if (e.type === 'action.started') return { title: `${e.actionId} started`, detail: e.summary === `${e.actionId} started` ? '' : e.summary };
+  if (e.type === 'action.work_state_changed') return { title: `${e.actionId} marked ${e.to}`, detail: e.summary };
+  if (e.type === 'action.more_time_requested') return { title: `${e.actionId}: more time requested`, detail: e.summary.replace(`${e.actionId}: `, '') + (e.reason ? `. ${e.reason}` : '') };
+  if (e.type === 'action.more_time_decided') return { title: e.summary.replace(`${e.actionId}: `, `${e.actionId}: `), detail: e.reason ?? '' };
   if (e.type === 'root_cause.recorded') return { title: `Root cause recorded · ${e.to}`, detail: e.summary };
   if (e.type === 'root_cause.confirmed') return { title: 'Root cause confirmed', detail: e.summary };
   const cut = e.summary.indexOf('. ');

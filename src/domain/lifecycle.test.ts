@@ -321,3 +321,48 @@ describe('evidence decisions record the criteria (TC04)', () => {
     expect(r.incidents['INC-0042'].investigation.files[0]).toMatchObject({ name: 'x.pdf', addedBy: 'amaka' });
   });
 });
+
+describe('owner control between hand-overs (D-187)', () => {
+  const created = after('action'); // ACT-0042-1: owner David, reviewer Amaka, due 9 Dec
+  const A = 'ACT-0042-1';
+  it('Start work: Not started → In progress, owner only, once', () => {
+    const a = ok(L.startWork(created, david, T, A, 'Restoring the config today'));
+    expect(a.actions[A].status).toBe('In progress');
+    expect(last(a)).toMatchObject({ type: 'action.started', from: 'Not started', to: 'In progress' });
+    err(L.startWork(created, amaka, T, A), 'forbidden');
+    err(L.startWork(a, david, T, A), 'invalid_state');
+  });
+  it('Blocked needs a reason and what is needed; status is unchanged', () => {
+    err(L.setWorkState(created, david, T, A, { state: 'Blocked', reason: 'Vendor', needs: '' }), 'precondition');
+    err(L.setWorkState(created, david, T, A, { state: 'At risk', reason: ' ' }), 'precondition');
+    err(L.setWorkState(created, amaka, T, A, { state: 'Blocked', reason: 'x', needs: 'y' }), 'forbidden');
+    const a = ok(L.setWorkState(created, david, T, A, { state: 'Blocked', reason: 'No vendor access', needs: 'Access from IT Security' }));
+    expect(a.actions[A]).toMatchObject({ status: 'Not started', workState: { state: 'Blocked', needs: 'Access from IT Security', by: 'david' } });
+    expect(last(a)).toMatchObject({ type: 'action.work_state_changed', from: 'On track', to: 'Blocked' });
+    expect(a.actions[A].notes.at(-1)).toMatchObject({ kind: 'state' });
+    const b = ok(L.setWorkState(a, david, T, A, { state: 'On track', reason: 'Access granted' }));
+    expect(b.actions[A].workState).toBeUndefined();
+  });
+  it('submitting evidence clears the working state', () => {
+    const p = ok(L.setWorkState(after('progress'), david, T, A, { state: 'At risk', reason: 'Tests slow' }));
+    const a = ok(L.submitEvidence(p, david, T, A, { files: [{ name: 'a.png', size: 1 }], note: '' }));
+    expect(a.actions[A].workState).toBeUndefined();
+    err(L.setWorkState(a, david, T, A, { state: 'Blocked', reason: 'x', needs: 'y' }), 'invalid_state');
+  });
+  it('more time: a later date and a reason; one open request; the reviewer decides', () => {
+    err(L.requestMoreTime(created, david, T, A, { proposedDue: '2026-12-08', reason: 'x' }), 'precondition');
+    err(L.requestMoreTime(created, david, T, A, { proposedDue: '2026-12-12', reason: '' }), 'precondition');
+    const a = ok(L.requestMoreTime(created, david, T, A, { proposedDue: '2026-12-12', reason: 'Vendor slot is on the 11th' }));
+    expect(a.actions[A].dueDate).toBe('2026-12-09');
+    err(L.requestMoreTime(a, david, T, A, { proposedDue: '2026-12-15', reason: 'again' }), 'precondition');
+    err(L.decideMoreTime(a, david, T, A, { approve: true }), 'forbidden');
+    err(L.decideMoreTime(a, amaka, T, A, { approve: false }), 'precondition');
+    const yes = ok(L.decideMoreTime(a, amaka, T, A, { approve: true }));
+    expect(yes.actions[A]).toMatchObject({ dueDate: '2026-12-12', originalDueDate: '2026-12-09' });
+    expect(last(yes)).toMatchObject({ type: 'action.more_time_decided', from: '2026-12-09', to: '2026-12-12' });
+    const no = ok(L.decideMoreTime(a, amaka, T, A, { approve: false, comment: 'Use the spare reader' }));
+    expect(no.actions[A].dueDate).toBe('2026-12-09');
+    expect(no.actions[A].timeRequest?.decision).toMatchObject({ approved: false, comment: 'Use the spare reader' });
+    err(L.decideMoreTime(yes, amaka, T, A, { approve: true }), 'invalid_state');
+  });
+});

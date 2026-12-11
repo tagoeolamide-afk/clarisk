@@ -223,7 +223,19 @@ export function notesFor(db: Db, me: Person, now: string): Note[] {
     if (e && e.by === me.id && e.acknowledgedAt) out.push({ id: `ea-${i.ref}`, at: e.acknowledgedAt, text: `${person(e.acknowledgedBy ?? e.recipients[0]).short} acknowledged your escalation of ${i.ref}`, to: `/incidents/${i.ref}` });
   }
   for (const a of Object.values(db.actions)) {
+    // The owner's working state and time requests reach the reviewer and the department head (D-187).
+    const open = a.status === 'Not started' || a.status === 'In progress' || a.status === 'Changes requested';
+    const watches = a.reviewerId === me.id || (me.role === 'deptHead' && me.department === a.department);
+    if (open && watches && a.ownerId !== me.id) {
+      const w = a.workState;
+      if (w?.state === 'Blocked') out.push({ id: `bl-${a.id}`, at: w.at, text: `${a.id} is blocked (${person(w.by).short}): needs ${w.needs}`, to: `/actions/${a.id}` });
+      else if (w?.state === 'At risk') out.push({ id: `ar-${a.id}`, at: w.at, text: `${a.id} may miss its due date (${person(w.by).short})`, to: `/actions/${a.id}` });
+      const t = a.timeRequest;
+      if (t && !t.decision && a.reviewerId === me.id) out.push({ id: `tr-${a.id}`, at: t.at, text: `${person(t.by).short} asks for more time on ${a.id}: due ${formatTime(t.proposedDue, { year: false, time: false })}`, to: `/actions/${a.id}` });
+    }
     if (a.ownerId !== me.id) continue;
+    const t = a.timeRequest;
+    if (t?.decision && open) out.push({ id: `td-${a.id}`, at: t.decision.at, text: `More time on ${a.id} ${t.decision.approved ? 'approved' : 'declined'} by ${person(t.decision.by).short}`, to: `/actions/${a.id}` });
     const last = a.evidence[a.evidence.length - 1];
     if (a.status === 'Changes requested' && last?.decision) out.push({ id: `rt-${a.id}`, at: last.decision.at, text: `${a.id} returned by ${person(last.decision.by).short}: changes requested`, to: `/actions/${a.id}` });
     else if (a.status === 'Approved' && last?.decision) out.push({ id: `ap-${a.id}`, at: last.decision.at, text: `${a.id} approved by ${person(last.decision.by).short}`, to: `/actions/${a.id}` });

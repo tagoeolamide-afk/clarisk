@@ -23,6 +23,7 @@ import type {
   AuditEvent,
   AuditType,
   Severity,
+  WorkState,
   Urgency,
 } from './types';
 
@@ -488,6 +489,96 @@ export function updateProgress(db: Db, actor: Person, now: string, id: string, t
   return done();
 }
 
+const workable = (a: Action) => ['Not started', 'In progress', 'Changes requested'].includes(a.status);
+
+/** Owner starts the work: Not started → In progress, with an optional note (D-187). */
+export function startWork(db: Db, actor: Person, now: string, id: string, note = ''): Result {
+  const a = getAction(db, id);
+  if (isFail(a)) return a;
+  const g = guard(actor, 'action.updateOwn', { action: a }, 'start this action');
+  if (g) return g;
+  if (a.status !== 'Not started') return fail('invalid_state', `${id} is already ${a.status}.`);
+  const { next, log, done } = tx(db, actor, now);
+  const n = next.actions[id];
+  n.status = 'In progress';
+  n.notes.push({ at: now, by: actor.id, text: note.trim() ? `Started work. ${note.trim()}` : 'Started work.', kind: 'state' });
+  log('action.started', note.trim() || `${id} started`, { ref: a.incidentRef, actionId: id, from: 'Not started', to: 'In progress' });
+  return done();
+}
+
+/**
+ * Owner sets how the work is going (D-187): On track, At risk (may miss the due date) or Blocked (and what is
+ * needed). A reason is required for At risk and Blocked; Blocked also says what would unblock it. Status is unchanged.
+ */
+export function setWorkState(db: Db, actor: Person, now: string, id: string, w: { state: WorkState; reason?: string; needs?: string }): Result {
+  const a = getAction(db, id);
+  if (isFail(a)) return a;
+  const g = guard(actor, 'action.updateOwn', { action: a }, 'update this action');
+  if (g) return g;
+  if (!workable(a)) return fail('invalid_state', `${id} is ${a.status}; its working state can't change now.`);
+  const reason = w.reason?.trim() ?? '';
+  const needs = w.needs?.trim() ?? '';
+  if (w.state !== 'On track' && !reason) return fail('precondition', w.state === 'Blocked' ? 'Say what is blocking the work' : 'Say why the due date is at risk');
+  if (w.state === 'Blocked' && !needs) return fail('precondition', 'Say what you need to carry on');
+  const before = a.workState?.state ?? 'On track';
+  if (before === w.state && w.state === 'On track') return fail('precondition', `${id} is already on track.`);
+  const { next, log, done } = tx(db, actor, now);
+  const n = next.actions[id];
+  n.workState = w.state === 'On track' ? undefined : { state: w.state, reason, needs: needs || undefined, by: actor.id, at: now };
+  const text =
+    w.state === 'Blocked' ? `Marked Blocked: ${reason} Needs: ${needs}` : w.state === 'At risk' ? `Marked At risk: ${reason}` : `Back on track${reason ? `: ${reason}` : '.'}`;
+  n.notes.push({ at: now, by: actor.id, text, kind: 'state' });
+  log('action.work_state_changed', text, { ref: a.incidentRef, actionId: id, from: before, to: w.state, reason: reason || undefined });
+  return done();
+}
+
+/** Owner asks for a later due date, with a reason. One open request at a time (D-187). */
+export function requestMoreTime(db: Db, actor: Person, now: string, id: string, r: { proposedDue: string; reason: string }): Result {
+  const a = getAction(db, id);
+  if (isFail(a)) return a;
+  const g = guard(actor, 'action.updateOwn', { action: a }, 'ask for more time on this action');
+  if (g) return g;
+  if (!workable(a)) return fail('invalid_state', `${id} is ${a.status}; its due date can't change now.`);
+  if (a.timeRequest && !a.timeRequest.decision) return fail('precondition', 'A request for more time is already waiting for a decision');
+  if (!r.proposedDue) return fail('precondition', 'Choose the new due date');
+  if (r.proposedDue <= a.dueDate) return fail('precondition', 'Choose a date after the current due date');
+  if (!r.reason.trim()) return fail('precondition', 'Say why you need more time');
+  const { next, log, done } = tx(db, actor, now);
+  const n = next.actions[id];
+  n.timeRequest = { proposedDue: r.proposedDue, reason: r.reason.trim(), by: actor.id, at: now };
+  n.notes.push({ at: now, by: actor.id, text: `Asked to move the due date from ${formatDate(a.dueDate)} to ${formatDate(r.proposedDue)}: ${r.reason.trim()}`, kind: 'time' });
+  log('action.more_time_requested', `${id}: due date ${a.dueDate} → ${r.proposedDue} requested`, { ref: a.incidentRef, actionId: id, reason: r.reason.trim() });
+  return done();
+}
+
+/** The reviewer approves (the due date moves) or declines (a reason is required) a request for more time. */
+export function decideMoreTime(db: Db, actor: Person, now: string, id: string, d: { approve: boolean; comment?: string }): Result {
+  const a = getAction(db, id);
+  if (isFail(a)) return a;
+  const g = guard(actor, 'action.approve', { action: a }, 'decide on this request');
+  if (g) return g;
+  const req = a.timeRequest;
+  if (!req || req.decision) return fail('invalid_state', `${id} has no request for more time waiting.`);
+  const comment = d.comment?.trim() ?? '';
+  if (!d.approve && !comment) return fail('precondition', 'Say why the date stays');
+  const { next, log, done } = tx(db, actor, now);
+  const n = next.actions[id];
+  n.timeRequest = { ...req, decision: { approved: d.approve, comment: comment || undefined, by: actor.id, at: now } };
+  const from = n.dueDate;
+  if (d.approve) {
+    n.originalDueDate ??= n.dueDate;
+    n.dueDate = req.proposedDue;
+  }
+  n.notes.push({
+    at: now,
+    by: actor.id,
+    text: d.approve ? `Due date moved from ${formatDate(from)} to ${formatDate(req.proposedDue)}${comment ? `: ${comment}` : '.'}` : `Due date stays ${formatDate(from)}: ${comment}`,
+    kind: 'time',
+  });
+  log('action.more_time_decided', `${id}: more time ${d.approve ? 'approved' : 'declined'}`, { ref: a.incidentRef, actionId: id, from, to: n.dueDate, reason: comment || undefined });
+  return done();
+}
+
 /** In progress / Changes requested → Evidence submitted (vN). At least one file. */
 export function submitEvidence(db: Db, actor: Person, now: string, id: string, ev: { files: Omit<FileRef, 'addedBy' | 'addedAt'>[]; note: string }): Result {
   const a = getAction(db, id);
@@ -508,6 +599,8 @@ export function submitEvidence(db: Db, actor: Person, now: string, id: string, e
   n.evidence.push(v);
   const from = n.status;
   n.status = 'Evidence submitted';
+  // Handed over: the owner's working state no longer applies (D-187).
+  n.workState = undefined;
   log('evidence.submitted', `${id} evidence submitted (v${v.v}). ${ev.files.map((f) => f.name).join(', ')}`, { ref: a.incidentRef, actionId: id, from, to: n.status });
   return done();
 }

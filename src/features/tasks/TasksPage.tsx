@@ -13,6 +13,7 @@ import { useCurrentPerson } from '../../store/session';
 import { buildQueue, queueTotal } from '../review/queue';
 import { buildTasks, nextStep, type Task } from './tasks';
 import s from './Tasks.module.css';
+import { WorkFlag } from '../actions/WorkStatus';
 
 const short = (d: string) => formatTime(d, { year: false, time: false });
 const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? '' : 's'}`;
@@ -143,6 +144,7 @@ function ActionRow({ a, primary, waiting, done }: { a: Action; primary?: boolean
       </div>
       <div className={s.status}>
         <StatusPill status={a.status} detail={a.status === 'Evidence submitted' ? `v${a.evidence.length}` : undefined} />
+        <WorkFlag a={a} />
         {late && <Flag flag="Overdue" label={`Overdue · ${plural(daysOverdue(a, now), 'day')}`} />}
       </div>
       <p className={`t-body-medium ${s.due} ${late ? s.late : ''}`}>Due {short(a.dueDate)}</p>

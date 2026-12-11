@@ -12,6 +12,7 @@ import { useDb, useNow } from '../../store/demo';
 import { useCurrentPerson } from '../../store/session';
 import { dueText, groupActions, tabs, type ActionTab } from './actions';
 import s from './Actions.module.css';
+import { WorkFlag } from './WorkStatus';
 
 const statuses = ['Not started', 'In progress', 'Evidence submitted', 'Changes requested', 'Approved', 'Rejected'];
 const LATER_SHOWN = 5;
@@ -186,6 +187,7 @@ function Row({ a, now, canReview }: { a: Action; now: string; canReview: boolean
       <Td type="badge">
         <span className={s.statusCell}>
           <StatusPill status={a.status} detail={a.status === 'Evidence submitted' ? `v${a.evidence.length}` : undefined} />
+          <WorkFlag a={a} />
           {due.tone === 'overdue' ? <Flag flag="Overdue" label={due.text} /> : due.tone === 'ok' ? <span className={`t-label-small ${s.onTime}`}>On time</span> : null}
         </span>
       </Td>

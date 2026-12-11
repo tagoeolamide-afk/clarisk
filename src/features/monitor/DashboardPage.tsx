@@ -37,6 +37,7 @@ import {
 } from './metrics';
 import { RequestUpdateDialog } from './RequestUpdateDialog';
 import s from './Monitor.module.css';
+import { WorkFlag } from '../actions/WorkStatus';
 
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 const TOP = 4;
@@ -564,7 +565,10 @@ function Outstanding({ sc, scope, canRequest, onRequest }: { sc: ReturnType<type
                 <Td type="badge">{person(a.ownerId).short}</Td>
                 <Td type="badge">{formatTime(a.dueDate, { year: false, time: false })}</Td>
                 <Td type="badge">
-                  <StatusPill status={a.status} />
+                  <span className={s.statusStack}>
+                    <StatusPill status={a.status} />
+                    <WorkFlag a={a} />
+                  </span>
                 </Td>
                 <Td type="badge">{isOverdue(a, now) ? <Flag flag="Overdue" label={`Overdue · ${plural(daysOverdue(a, now), 'day')}`} /> : <span className={`t-label-small ${s.onTime}`}>On time</span>}</Td>
               </Tr>
