@@ -1,0 +1,358 @@
+/* T03 Report incident. Desktop: form column + 280 px rail, sticky action bar.
+   Mobile (<768 px, T03 Mobile): own top bar, rail cards above the form, full-width 48 px submit. */
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-300);
+  max-width: 1080px;
+  min-height: 100%;
+}
+.muted {
+  color: var(--text-secondary);
+}
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-100);
+}
+.titleRow {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--spacing-200);
+}
+.titleRow h1 {
+  margin-bottom: var(--spacing-050);
+}
+.saved {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-050);
+  color: var(--status-success-text);
+  white-space: nowrap;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  grid-template-areas: 'alerts rail' 'main rail';
+  grid-template-rows: auto 1fr;
+  gap: var(--spacing-300) var(--spacing-400);
+  align-items: start;
+}
+.alerts {
+  grid-area: alerts;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-200);
+}
+.alerts:empty {
+  display: none;
+}
+.main {
+  grid-area: main;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-400);
+  min-width: 0;
+}
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-250);
+}
+.sectionHead {
+  display: flex;
+  gap: var(--spacing-150);
+  align-items: flex-start;
+}
+.num {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-full);
+  background: var(--action-primary-default);
+  color: var(--action-primary-text);
+  font-size: 12px;
+  font-weight: 600;
+  margin-top: 2px;
+}
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-300);
+}
+.note {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-075);
+  padding-left: var(--spacing-150);
+  color: var(--text-secondary);
+}
+
+/* Error summary (T03 Validation Error) */
+.summary {
+  display: flex;
+  gap: var(--spacing-150);
+  padding: var(--spacing-250);
+  border: var(--border-width-thin) solid var(--status-error-border);
+  border-radius: var(--radius-100);
+  background: var(--status-error-bg);
+  color: var(--status-error-text);
+}
+.summaryIcon {
+  flex: none;
+  margin-top: 2px;
+  color: var(--status-error-icon);
+}
+.summary ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-075);
+  margin: var(--spacing-150) 0;
+  padding: 0;
+  list-style: none;
+}
+.summary a {
+  color: var(--status-error-text);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.focusTarget {
+  outline: none;
+  border-radius: var(--radius-100);
+}
+.focusTarget:focus-visible {
+  box-shadow: var(--focus-ring);
+}
+
+/* Demo-only shortcut, dashed like the other demo controls */
+.demoFill {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-150);
+  padding: var(--spacing-100) var(--spacing-150);
+  border: var(--border-width-thin) dashed var(--border-strong);
+  border-radius: var(--radius-075);
+  background: var(--surface-subtle);
+  color: var(--text-secondary);
+}
+.demoFill button {
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--text-link);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+/* Right rail */
+.rail {
+  grid-area: rail;
+  position: sticky;
+  top: calc(var(--layout-topbar-height) + var(--spacing-300));
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-200);
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-150);
+  padding: var(--spacing-200);
+  border: var(--border-width-thin) solid var(--border-default);
+  border-radius: var(--radius-100);
+  background: var(--surface-canvas);
+}
+.card h2 {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-075);
+}
+.cardHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.toggle {
+  display: none;
+  border: 0;
+  background: none;
+  padding: var(--spacing-050);
+  color: var(--text-link);
+  cursor: pointer;
+}
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-100);
+  margin: 0;
+  padding-left: var(--spacing-200);
+  list-style: decimal;
+  font-size: 12px;
+  line-height: 16px;
+}
+.steps li::marker {
+  color: var(--text-secondary);
+}
+.progress ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-100);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.progress li {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-100);
+}
+.good {
+  color: var(--status-success-text);
+}
+.bad {
+  color: var(--status-error-text);
+}
+.urgent {
+  background: var(--status-warning-bg);
+  border-color: var(--status-warning-border);
+}
+.urgent h2 {
+  color: var(--status-warning-text);
+}
+
+/* Sticky action bar */
+.bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-200);
+  margin: auto calc(-1 * var(--spacing-800)) calc(-1 * var(--spacing-400));
+  padding: var(--spacing-200) var(--spacing-800);
+  border-top: var(--border-width-thin) solid var(--border-divider);
+  background: var(--surface-canvas);
+}
+.status {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-075);
+  margin: 0;
+  color: var(--text-secondary);
+}
+.statusGood {
+  color: var(--status-success-text);
+}
+.statusBad {
+  color: var(--status-error-text);
+}
+.buttons {
+  display: flex;
+  gap: var(--spacing-150);
+}
+
+.mobileBar {
+  display: none;
+}
+
+@media (max-width: 1279px) {
+  .bar {
+    margin: auto calc(-1 * var(--spacing-400)) calc(-1 * var(--spacing-300));
+    padding: var(--spacing-200) var(--spacing-400);
+  }
+}
+@media (max-width: 1023px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'alerts' 'rail' 'main';
+    grid-template-rows: auto;
+  }
+  .rail {
+    position: static;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .bar {
+    margin: auto calc(-1 * var(--spacing-300)) calc(-1 * var(--spacing-300));
+    padding: var(--spacing-200) var(--spacing-300);
+  }
+}
+
+@media (max-width: 767px) {
+  .page {
+    gap: var(--spacing-200);
+  }
+  .mobileBar {
+    position: sticky;
+    top: 0;
+    z-index: 6;
+    display: grid;
+    grid-template-columns: 40px 1fr auto;
+    align-items: center;
+    gap: var(--spacing-100);
+    height: 56px;
+    padding: 0 var(--spacing-200) 0 var(--spacing-100);
+    border-bottom: var(--border-width-thin) solid var(--border-divider);
+    background: var(--surface-canvas);
+  }
+  /* The page title lives in the mobile bar; the h1 stays for screen readers. */
+  .header {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .layout,
+  .main {
+    gap: var(--spacing-300);
+  }
+  .layout {
+    padding: 0 var(--spacing-200);
+  }
+  .rail {
+    display: flex;
+  }
+  .progress,
+  .confidential {
+    display: none;
+  }
+  .toggle {
+    display: block;
+  }
+  .collapsed {
+    display: none;
+  }
+  .pair:last-of-type {
+    grid-template-columns: 1fr;
+  }
+  .bar {
+    flex-direction: column;
+    align-items: stretch;
+    margin: 0;
+    padding: var(--spacing-150) var(--spacing-200) var(--spacing-200);
+    gap: var(--spacing-100);
+  }
+  .buttons :global(button[type='button']) {
+    display: none; /* Save draft: the mobile form auto-saves, as in T03 Mobile */
+  }
+  .buttons :global(button[type='submit']) {
+    flex: 1;
+    min-height: 48px;
+  }
+}
+.todo {
+  color: var(--text-secondary);
+}
+.dot {
+  width: 16px;
+  height: 16px;
+  border: var(--border-width-thick) solid var(--border-strong);
+  border-radius: var(--radius-full);
+}

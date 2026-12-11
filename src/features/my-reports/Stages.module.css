@@ -1,0 +1,99 @@
+.muted {
+  color: var(--text-secondary);
+}
+.mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-full);
+  background: var(--surface-canvas);
+}
+.mark.done,
+.done .mark {
+  background: var(--status-success-icon);
+  color: var(--text-inverse);
+}
+.mark.current {
+  border: 2px solid var(--action-primary-default);
+  box-shadow: inset 0 0 0 4px var(--surface-canvas);
+  background: var(--action-primary-default);
+}
+.mark.todo {
+  border: var(--border-width-thick) solid var(--border-strong);
+}
+.doneText {
+  color: var(--status-success-text);
+}
+
+/* Vertical list (T03 Submitted) */
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-200);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.listItem {
+  display: flex;
+  gap: var(--spacing-150);
+}
+
+/* Horizontal tracker (My Reports status) */
+.tracker {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+  padding: var(--spacing-250);
+  list-style: none;
+  border: var(--border-width-thin) solid var(--border-default);
+  border-radius: var(--radius-100);
+  background: var(--surface-canvas);
+}
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-050);
+  min-width: 0;
+}
+.rail {
+  display: flex;
+  align-items: center;
+  margin-bottom: var(--spacing-100);
+}
+.line {
+  flex: 1;
+  height: 2px;
+  margin: 0 var(--spacing-100);
+  background: var(--border-default);
+}
+.lineDone {
+  background: var(--status-success-icon);
+}
+.done .stepName {
+  color: var(--status-success-text);
+}
+.current .stepName {
+  color: var(--text-link);
+}
+
+@media (max-width: 767px) {
+  .tracker {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-150);
+  }
+  .step {
+    display: grid;
+    grid-template-columns: 24px 1fr;
+    column-gap: var(--spacing-150);
+  }
+  .rail {
+    grid-row: span 2;
+    margin: 0;
+  }
+  .line {
+    display: none;
+  }
+}

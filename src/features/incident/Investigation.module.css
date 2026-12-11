@@ -1,0 +1,213 @@
+/* T04 Investigation tab and the closure views. Card padding and type come from the shared Card. */
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-200);
+  padding-top: var(--spacing-200);
+}
+.muted {
+  color: var(--text-secondary);
+}
+.error {
+  color: var(--status-error-text);
+}
+
+.restricted {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-150);
+  padding: var(--spacing-150) var(--spacing-200);
+  border: var(--border-width-thin) solid var(--border-default);
+  border-radius: var(--radius-100);
+  background: var(--surface-subtle);
+  color: var(--text-secondary);
+}
+.restricted p:first-child {
+  color: var(--text-primary);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-200);
+}
+.formButtons {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--spacing-100);
+}
+.pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--spacing-150);
+}
+.empty {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-150);
+}
+.note {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: var(--spacing-100);
+}
+.stack p + p,
+.stack .muted:not(:first-child) {
+  margin-top: var(--spacing-050);
+}
+
+/* Suspected | Confirmed segmented control */
+.segment {
+  display: inline-flex;
+  padding: 2px;
+  border: var(--border-width-thin) solid var(--border-default);
+  border-radius: var(--radius-075);
+  background: var(--surface-subtle);
+}
+.segBtn {
+  min-height: 28px;
+  padding: 0 var(--spacing-150);
+  border: 0;
+  border-radius: var(--radius-050);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+.segBtn:disabled {
+  cursor: default;
+}
+.segBtn:not(:disabled):hover {
+  color: var(--text-primary);
+}
+.segOn {
+  background: var(--surface-canvas);
+  color: var(--text-primary);
+  font-weight: 600;
+  box-shadow: 0 0 0 var(--border-width-thin) var(--border-default);
+}
+
+/* Actions from this investigation */
+.actionList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-100);
+}
+.actionRow {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--spacing-200);
+  padding: var(--spacing-150) var(--spacing-200);
+  border: var(--border-width-thin) solid var(--border-default);
+  border-radius: var(--radius-075);
+}
+.actionText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.ref {
+  color: var(--text-link);
+}
+
+.files {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-100);
+}
+.file {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-150);
+  padding: var(--spacing-150) var(--spacing-200);
+  border: var(--border-width-thin) solid var(--border-default);
+  border-radius: var(--radius-075);
+  color: var(--text-secondary);
+}
+.fileText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  color: var(--text-primary);
+}
+
+/* Closure decision (Closed state) */
+.closureGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--spacing-200);
+  margin-bottom: var(--spacing-200);
+}
+.closureGrid dd {
+  margin-top: 2px;
+}
+.closureText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-150);
+}
+.closureText dd {
+  margin-top: 2px;
+}
+
+@media (max-width: 640px) {
+  .actionRow {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-050);
+  }
+  .closureGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Add action panel */
+.demoFill {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-150);
+  padding: var(--spacing-100) var(--spacing-150);
+  border: var(--border-width-thin) dashed var(--border-strong);
+  border-radius: var(--radius-075);
+  background: var(--surface-subtle);
+  color: var(--text-secondary);
+}
+.demoFill button {
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--text-link);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.criteria {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-100);
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.criterion {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: var(--spacing-100);
+}
+.footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-150);
+}
+.footerButtons {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--spacing-100);
+}

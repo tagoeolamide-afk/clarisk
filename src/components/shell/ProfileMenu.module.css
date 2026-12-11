@@ -1,0 +1,235 @@
+.trigger {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-100);
+  padding: var(--spacing-050) var(--spacing-100) var(--spacing-050) var(--spacing-200);
+  border: 0;
+  border-left: var(--border-width-thin) solid var(--border-divider);
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.trigger:hover .chevron,
+.trigger[data-state='open'] .chevron {
+  color: var(--text-primary);
+}
+.chevron {
+  color: var(--text-secondary);
+  transition: transform 150ms ease;
+}
+.trigger[data-state='open'] .chevron {
+  transform: rotate(180deg);
+}
+.avatar {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-full);
+  background: var(--action-primary-subtle);
+  color: var(--action-primary-default);
+  font-size: 12px;
+  font-weight: 600;
+}
+.avatarLg {
+  width: 40px;
+  height: 40px;
+  font-size: 14px;
+}
+.userText {
+  display: flex;
+  flex-direction: column;
+  white-space: nowrap;
+}
+.muted {
+  color: var(--text-secondary);
+}
+
+.menu {
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-100);
+  width: 340px;
+  max-height: calc(100vh - 80px);
+  overflow-y: auto;
+  padding: var(--spacing-100);
+  background: var(--surface-canvas);
+  border: var(--border-width-thin) solid var(--border-default);
+  border-radius: var(--radius-100);
+  box-shadow: var(--elevation-overlay);
+}
+.who {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-150);
+  padding: var(--spacing-100) var(--spacing-150);
+}
+.itemText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-150);
+  width: 100%;
+  padding: var(--spacing-100) var(--spacing-150);
+  border: 0;
+  border-radius: var(--radius-050);
+  background: none;
+  color: var(--text-primary);
+  text-align: left;
+  cursor: pointer;
+}
+.item > svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--text-secondary);
+}
+.item:hover {
+  background: var(--surface-subtle);
+}
+/* Prototype-only tools sit in a dashed box, as the demo bar did (D-157), so nobody mistakes them for product UI. */
+.testing {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-025);
+  padding: var(--spacing-100) 0;
+  border: var(--border-width-thin) dashed var(--border-strong);
+  border-radius: var(--radius-075);
+}
+.tag {
+  margin: 0;
+  padding: 0 var(--spacing-150) var(--spacing-050);
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+.sims {
+  display: flex;
+  flex-direction: column;
+  margin: var(--spacing-050) var(--spacing-150);
+  padding-top: var(--spacing-050);
+  border-top: var(--border-width-thin) solid var(--border-divider);
+}
+.simRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-150);
+  padding: var(--spacing-075) 0;
+}
+.clock {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-075);
+  margin: 0;
+  padding: var(--spacing-075) var(--spacing-150);
+  border-top: var(--border-width-thin) solid var(--border-divider);
+  color: var(--text-secondary);
+}
+.clock strong {
+  color: var(--text-primary);
+}
+
+/* Switch user dialog */
+.sectionTitle {
+  margin: 0 0 var(--spacing-100);
+}
+.flow {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-075);
+  margin: 0 0 var(--spacing-250);
+  padding: 0;
+  list-style: none;
+}
+.person {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-150);
+  width: 100%;
+  padding: var(--spacing-100) var(--spacing-150);
+  border: var(--border-width-thin) solid var(--border-default);
+  border-radius: var(--radius-075);
+  background: var(--surface-canvas);
+  color: var(--text-primary);
+  text-align: left;
+  cursor: pointer;
+}
+.person:hover:not(:disabled) {
+  background: var(--surface-subtle);
+}
+.person:disabled {
+  cursor: default;
+  background: var(--surface-subtle);
+}
+.personNext {
+  border-color: var(--border-selected);
+  background: var(--surface-selected);
+}
+.person .itemText {
+  flex: 1;
+}
+.step {
+  width: 72px;
+  flex-shrink: 0;
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+.badgeNext,
+.badgeQuiet {
+  flex-shrink: 0;
+  padding: 2px var(--spacing-100);
+  border-radius: var(--radius-full);
+}
+.badgeNext {
+  background: var(--action-primary-default);
+  color: var(--text-inverse);
+}
+.badgeQuiet {
+  background: var(--surface-muted);
+  color: var(--text-secondary);
+}
+.other {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--spacing-150);
+}
+.other > :first-child {
+  flex: 1;
+}
+@media (max-width: 767px) {
+  .userText {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .chevron {
+    display: none;
+  }
+  .trigger {
+    padding-left: var(--spacing-100);
+  }
+  .step {
+    display: none;
+  }
+  .other {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

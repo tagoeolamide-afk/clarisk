@@ -1,0 +1,57 @@
+.filter {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-050);
+  height: 32px;
+  padding: 0 var(--spacing-100) 0 var(--spacing-150);
+  border: var(--border-width-thin) solid var(--border-strong);
+  border-radius: var(--radius-075);
+  background: var(--surface-canvas);
+  color: var(--text-primary);
+  cursor: pointer;
+}
+.filter:hover:not(:disabled) {
+  border-color: var(--border-dark);
+}
+.filter:disabled {
+  color: var(--text-disabled);
+  border-color: var(--border-divider);
+  cursor: default;
+}
+.filterOn {
+  border-color: var(--border-selected);
+  background: var(--action-primary-subtle);
+  color: var(--text-link);
+}
+
+/* Removable chip: the label opens the menu, the × clears it. */
+.chip {
+  display: inline-flex;
+  align-items: stretch;
+  height: 32px;
+  border: var(--border-width-thin) solid var(--border-selected);
+  border-radius: var(--radius-full);
+  background: var(--action-primary-subtle);
+}
+.joined {
+  height: 30px;
+  border: 0;
+  border-radius: var(--radius-full) 0 0 var(--radius-full);
+  background: transparent;
+  padding-right: var(--spacing-050);
+}
+.clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  border: 0;
+  border-radius: 0 var(--radius-full) var(--radius-full) 0;
+  background: transparent;
+  color: var(--text-link);
+  cursor: pointer;
+}
+.clear:hover,
+.joined:hover {
+  background: var(--surface-selected);
+}

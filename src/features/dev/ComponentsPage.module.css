@@ -1,0 +1,66 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-300);
+  max-width: 1136px;
+}
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-100);
+}
+.sub {
+  color: var(--text-secondary);
+}
+.spec {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-200);
+  padding: var(--layout-card-padding);
+  background: var(--surface-canvas);
+  border: var(--border-width-thin) solid var(--border-default);
+  border-radius: var(--radius-100);
+}
+.specHead {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-025);
+  padding-bottom: var(--spacing-150);
+  border-bottom: var(--border-width-thin) solid var(--border-divider);
+}
+.specBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-250);
+}
+.rowWrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-100);
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-150);
+}
+.grid2,
+.grid3 {
+  display: grid;
+  gap: var(--spacing-200);
+}
+.grid2 {
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+.grid3 {
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+.col {
+  display: flex;
+  align-items: flex-start;
+}
+.skeletons {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-150);
+}

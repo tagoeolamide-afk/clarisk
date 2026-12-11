@@ -1,0 +1,552 @@
+/* Field stack — gap 8 between label row, hint, error and control */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-100);
+  min-width: 0;
+}
+.label {
+  display: flex;
+  gap: var(--spacing-050);
+  color: var(--text-primary);
+}
+.req {
+  color: var(--text-error);
+}
+.hint {
+  color: var(--text-secondary);
+}
+.error {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  color: var(--text-error);
+}
+.error svg {
+  margin-top: 0;
+  color: var(--status-error-icon);
+}
+.counter {
+  color: var(--text-muted);
+  text-align: right;
+}
+
+/* Field box — 40 px, padding 0 12, gap 8, radius 6, border strong; hover dark; focus border focus + ring */
+.box {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-100);
+  min-height: var(--size-control-md);
+  padding: 0 var(--spacing-150);
+  background: var(--surface-canvas);
+  border: var(--border-width-thin) solid var(--border-strong);
+  border-radius: var(--radius-075);
+  color: var(--text-primary);
+  transition: border-color var(--motion-duration-fast);
+}
+.box:hover {
+  border-color: var(--border-dark);
+}
+.box:focus-within {
+  border-color: var(--border-focus);
+  box-shadow: var(--focus-ring);
+}
+.invalid,
+.invalid:hover {
+  border-color: var(--status-error-icon);
+}
+.disabled,
+.disabled:hover {
+  background: var(--surface-muted);
+  border-color: var(--border-divider);
+  color: var(--text-disabled);
+}
+.input {
+  flex: 1;
+  min-width: 0;
+  height: 38px;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+}
+.input:focus-visible {
+  box-shadow: none;
+}
+.input::placeholder,
+.textarea::placeholder {
+  color: var(--text-muted);
+}
+.lead,
+.trail {
+  color: var(--text-secondary);
+  pointer-events: none;
+}
+.trail {
+  margin-left: calc(var(--spacing-100) * -1);
+}
+input[type='date'].input::-webkit-calendar-picker-indicator {
+  opacity: 0;
+  position: absolute;
+  right: 0;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+}
+.box:has(input[type='date']) {
+  position: relative;
+}
+.select {
+  appearance: none;
+  cursor: pointer;
+  padding-right: var(--spacing-300);
+  margin-right: calc(var(--spacing-300) * -1);
+}
+.placeholder {
+  color: var(--text-muted);
+}
+.textarea {
+  display: block;
+  min-height: 120px;
+  padding: 10px var(--spacing-150);
+  resize: vertical;
+  outline: 0;
+}
+.textarea:focus-visible {
+  border-color: var(--border-focus);
+  box-shadow: var(--focus-ring);
+}
+
+/* Checkbox / Radio — row 32 (padding 2 0), 28 px control holding a 20 px box, gap 8 */
+.check,
+.radioRow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-100);
+  padding: 2px 0;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+.checkDisabled {
+  color: var(--text-disabled);
+  cursor: not-allowed;
+}
+.nativeCheck {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.control {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border-radius: var(--radius-075);
+}
+.nativeCheck:focus-visible + .control {
+  box-shadow: var(--focus-ring);
+}
+.cbox,
+.rbox {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  background: var(--surface-canvas);
+  border: var(--border-width-thin) solid var(--border-strong);
+}
+.cbox {
+  border-radius: var(--radius-050);
+}
+.cboxOn {
+  background: var(--action-primary-default);
+  border-color: var(--action-primary-default);
+  color: var(--text-inverse);
+}
+.check:hover .cbox:not(.cboxOn),
+.radioItem:hover .rbox:not(.rboxOn),
+.card:hover .rbox:not(.rboxOn) {
+  border-color: var(--border-dark);
+}
+.rbox {
+  border-radius: var(--radius-full);
+}
+.rboxOn {
+  border: 2px solid var(--action-primary-default);
+}
+.rdot {
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-full);
+  background: var(--action-primary-default);
+}
+
+.fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-100);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.fieldset legend {
+  padding: 0;
+  margin-bottom: var(--spacing-100);
+}
+.radios {
+  display: flex;
+  flex-direction: column;
+}
+.radioItem {
+  display: flex;
+  width: fit-content;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  border-radius: var(--radius-075);
+}
+.radioItem:focus-visible {
+  box-shadow: none;
+}
+.radioItem:focus-visible .control {
+  box-shadow: var(--focus-ring);
+}
+.radioItem[data-disabled] {
+  color: var(--text-disabled);
+  cursor: not-allowed;
+}
+
+/* Choice card — padding 12 16, gap 4, radius 8, border default; selected: surface/selected + border/selected */
+.cards {
+  display: grid;
+  gap: var(--spacing-150);
+}
+@media (max-width: 767px) {
+  .cards {
+    grid-template-columns: minmax(0, 1fr) !important; /* D-151: categories stack on mobile */
+  }
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--spacing-050);
+  padding: var(--spacing-150) var(--spacing-200);
+  background: var(--surface-canvas);
+  border: var(--border-width-thin) solid var(--border-default);
+  border-radius: var(--radius-100);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color var(--motion-duration-fast),
+    border-color var(--motion-duration-fast);
+}
+.card:hover {
+  border-color: var(--border-strong);
+}
+.cardOn,
+.cardOn:hover {
+  background: var(--surface-selected);
+  border-color: var(--border-selected);
+}
+.example {
+  padding-left: 36px;
+  color: var(--text-secondary);
+}
+
+/* Toggle — 36×20 track, 16 px thumb, label gap 12 */
+.toggleRow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-150);
+  padding: 2px 0;
+}
+.track {
+  position: relative;
+  width: 36px;
+  height: 20px;
+  margin: 4px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: var(--border-strong);
+  cursor: pointer;
+  transition: background-color var(--motion-duration-fast);
+}
+.trackOn {
+  background: var(--action-primary-default);
+}
+.thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: var(--radius-full);
+  background: var(--surface-canvas);
+  transition: transform var(--motion-duration-fast);
+}
+.trackOn .thumb {
+  transform: translateX(16px);
+}
+.track:disabled,
+.trackInactive {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.trackStatic {
+  display: inline-block;
+  flex: none;
+  cursor: default;
+}
+
+/* File upload — drop zone padding 24, radius 8, subtle fill, strong dashed border */
+.drop {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-100);
+  padding: var(--spacing-300) var(--spacing-200);
+  background: var(--surface-subtle);
+  border: var(--border-width-thin) dashed var(--border-strong);
+  border-radius: var(--radius-100);
+  text-align: center;
+}
+.dropOver {
+  background: var(--surface-selected);
+  border-color: var(--border-selected);
+}
+.dropOver .dropIcon {
+  color: var(--text-link);
+}
+.dropError {
+  border-color: var(--status-error-icon);
+}
+.dropIcon {
+  color: var(--text-secondary);
+}
+.prompt {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--spacing-050);
+  color: var(--text-secondary);
+}
+.choose {
+  color: var(--text-link);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.fileInput {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.drop:has(.fileInput:focus-visible) {
+  box-shadow: var(--focus-ring);
+}
+.files {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-050);
+}
+.file {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-150);
+  padding: var(--spacing-050) var(--spacing-050) var(--spacing-050) var(--spacing-150);
+  border: var(--border-width-thin) solid var(--border-default);
+  border-radius: var(--radius-075);
+  color: var(--text-secondary);
+}
+.fileText {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  color: var(--text-primary);
+}
+.fileText > span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Filter chip — 32 px, padding 0 10 0 12, gap 6, pill; applied: primary subtle + selected border + link text */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: var(--size-control-sm);
+  padding: 0 10px 0 var(--spacing-150);
+  background: var(--surface-canvas);
+  border: var(--border-width-thin) solid var(--border-default);
+  border-radius: var(--radius-full);
+  color: var(--text-primary);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.chip svg {
+  color: var(--text-secondary);
+}
+.chip:hover {
+  background: var(--surface-subtle);
+}
+.chipOn,
+.chipOn:hover {
+  background: var(--action-primary-subtle);
+  border-color: var(--border-selected);
+  color: var(--text-link);
+}
+.chipOn svg {
+  color: var(--text-link);
+}
+
+/* Upload: refused file row (T03 Upload Error) and the mobile tiles (T03 Mobile) */
+.fileBad {
+  background: var(--status-error-bg);
+  border-color: var(--status-error-border);
+  color: var(--status-error-icon);
+}
+.fileBad .fileText,
+.fileBad .fileText > span:last-child {
+  color: var(--status-error-text);
+}
+.tiles {
+  display: none;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-150);
+}
+.tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-100);
+  min-height: 96px;
+  border: var(--border-width-thin) dashed var(--border-strong);
+  border-radius: var(--radius-100);
+  background: var(--surface-subtle);
+  color: var(--text-link);
+  cursor: pointer;
+}
+.tile:has(.fileInput:focus-visible) {
+  box-shadow: var(--focus-ring);
+}
+@media (max-width: 767px) {
+  .drop {
+    display: none;
+  }
+  .tiles {
+    display: grid;
+  }
+}
+.optional {
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+/* Hide the browser's own date/time picker icon; ours sits in the same place and the field still opens the picker. */
+.input::-webkit-calendar-picker-indicator {
+  opacity: 0;
+  position: absolute;
+  right: 12px;
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+}
+.box {
+  position: relative;
+}
+
+/* Select: our own listbox in place of the platform list */
+.selectTrigger {
+  width: 100%;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.selectTrigger:disabled {
+  cursor: not-allowed;
+}
+.selectTrigger[data-placeholder] .selectValue {
+  color: var(--text-muted);
+}
+.selectValue {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.selectChevron {
+  flex: none;
+  color: var(--text-secondary);
+  transition: transform var(--motion-duration-fast);
+}
+.selectTrigger[data-state='open'] .selectChevron {
+  transform: rotate(180deg);
+}
+.listbox {
+  z-index: 95;
+  width: var(--radix-select-trigger-width);
+  max-height: min(320px, var(--radix-select-content-available-height));
+  overflow: hidden;
+  border: var(--border-width-thin) solid var(--border-default);
+  border-radius: var(--radius-100);
+  background: var(--surface-canvas);
+  box-shadow: var(--elevation-overlay);
+}
+.listboxViewport {
+  padding: var(--spacing-050);
+}
+.option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-100);
+  min-height: 40px;
+  padding: 0 var(--spacing-150);
+  border-radius: var(--radius-050);
+  color: var(--text-primary);
+  cursor: pointer;
+  outline: none;
+  user-select: none;
+}
+.option[data-highlighted] {
+  background: var(--surface-subtle);
+}
+.option[data-state='checked'] {
+  background: var(--surface-selected);
+  font-weight: 500;
+}
+.option[data-state='checked'][data-highlighted] {
+  background: var(--surface-subtle);
+}
+.option[data-disabled] {
+  color: var(--text-disabled);
+  cursor: not-allowed;
+}
+.optionCheck {
+  display: inline-flex;
+  color: var(--text-brand, var(--blue-700));
+}
+
+/* Grouped options (D-174): a quiet heading per group and a divider between groups. */
+.optionGroup {
+  padding: var(--spacing-100) var(--spacing-150) var(--spacing-050);
+  color: var(--text-secondary);
+}
+.optionSeparator {
+  height: 1px;
+  margin: var(--spacing-050) 0;
+  background: var(--border-divider);
+}

@@ -1,0 +1,152 @@
+/* Shared tones: background, border, icon and text from the status/* roles. Icon and text share one colour (D-138). */
+.neutral {
+  background: var(--surface-subtle);
+  border-color: var(--border-default);
+  color: var(--text-secondary);
+}
+.info {
+  background: var(--status-info-bg);
+  border-color: var(--status-info-border);
+  color: var(--status-info-text);
+}
+.warning {
+  background: var(--status-warning-bg);
+  border-color: var(--status-warning-border);
+  color: var(--status-warning-text);
+}
+.success {
+  background: var(--status-success-bg);
+  border-color: var(--status-success-border);
+  color: var(--status-success-text);
+}
+.error {
+  background: var(--status-error-bg);
+  border-color: var(--status-error-border);
+  color: var(--status-error-text);
+}
+
+/* Status pill — 26 px, padding 4 12 4 10, gap 6, fully rounded, Label/small */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: var(--spacing-050) var(--spacing-150) var(--spacing-050) 10px;
+  border: var(--border-width-thin) solid;
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+}
+.dot,
+.dotOpen {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  flex-shrink: 0;
+}
+.dot {
+  background: currentColor;
+}
+.info .dot {
+  background: var(--status-info-icon);
+}
+.warning .dot {
+  background: var(--status-warning-icon);
+}
+.success .dot {
+  background: var(--status-success-icon);
+}
+.dotOpen {
+  border: 1.5px solid var(--workflow-draft);
+}
+
+/* Severity badge — md 24 px (padding 0 10 0 8), sm 20 px (padding 0 8 0 6), radius 4 */
+.sev {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 10px 0 var(--spacing-100);
+  border-radius: var(--radius-050);
+  white-space: nowrap;
+}
+.sevSm {
+  height: 20px;
+  padding: 0 var(--spacing-100) 0 6px;
+}
+.bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+}
+.bars > span {
+  width: 3px;
+  border-radius: 1px;
+}
+
+/* Flag — 26 px, padding 4 10 4 8, gap 6, radius 4, 14 px icon */
+.flag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: var(--spacing-050) 10px var(--spacing-050) var(--spacing-100);
+  border: var(--border-width-thin) solid;
+  border-radius: var(--radius-050);
+  white-space: nowrap;
+}
+.flag.neutral {
+  background: var(--surface-canvas);
+}
+.flag.neutral svg {
+  color: var(--text-muted);
+}
+
+/* Count badge — 20 px high, min 20 wide, padding 0 6 */
+.count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.c_attention {
+  background: var(--action-destructive-default);
+  color: var(--text-inverse);
+}
+.c_neutral {
+  background: var(--surface-muted);
+  color: var(--text-secondary);
+}
+.c_brand {
+  background: var(--action-primary-default);
+  color: var(--text-inverse);
+}
+
+/* Avatar — 32 / 24, initials Label/small-emphasized */
+.avatar {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-full);
+  background: var(--surface-muted);
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+}
+.avatarSm {
+  width: 24px;
+  height: 24px;
+  font-size: 10px;
+}
+.brand {
+  background: var(--action-primary-subtle);
+  color: var(--text-link);
+}

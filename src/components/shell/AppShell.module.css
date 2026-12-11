@@ -1,0 +1,381 @@
+.shell {
+  --nav-w: var(--layout-nav-width);
+  display: grid;
+  grid-template-columns: var(--nav-w) minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.skip {
+  position: absolute;
+  left: var(--spacing-200);
+  top: -100px;
+  z-index: 100;
+  padding: var(--spacing-100) var(--spacing-200);
+  background: var(--surface-canvas);
+  border-radius: var(--radius-075);
+}
+.skip:focus {
+  top: var(--spacing-200);
+}
+
+/* ── Side navigation: mirrors the Figma "Side navigation" component (99:517) ── */
+.nav,
+.drawerNav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-200);
+  padding: var(--spacing-200);
+  background: var(--surface-canvas);
+}
+.nav {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  border-right: var(--border-width-thin) solid var(--border-divider);
+}
+/* A long menu scrolls the sidebar; it never squashes the button or the items. */
+.nav > *,
+.drawerNav > * {
+  flex-shrink: 0;
+}
+
+.brand {
+  display: flex;
+  padding: var(--spacing-050) var(--spacing-050) var(--spacing-100);
+  text-decoration: none;
+  color: var(--text-primary);
+}
+
+.report {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-100);
+  height: var(--size-control-md);
+  border-radius: var(--radius-075);
+  background: var(--action-primary-default);
+  color: var(--action-primary-text);
+  text-decoration: none;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background var(--motion-duration-fast);
+}
+.report:hover {
+  background: var(--action-primary-hover);
+}
+
+.items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-025);
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-150);
+  height: var(--size-control-md);
+  padding: 0 var(--spacing-100) 0 var(--spacing-150);
+  border-radius: var(--radius-075);
+  color: var(--text-primary);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.item svg {
+  color: var(--text-secondary);
+}
+.navCount {
+  margin-left: auto;
+}
+.item:hover {
+  background: var(--surface-subtle);
+}
+/* NavLink marks the current page with aria-current (a plain class, so the tooltip trigger can merge it). */
+.item[aria-current='page'],
+.item[aria-current='page']:hover {
+  background: var(--surface-selected);
+  color: var(--text-link);
+}
+.item[aria-current='page'] svg {
+  color: var(--text-link);
+}
+
+
+/* ── Top bar: mirrors "Top bar" (99:617) ── */
+.main {
+  grid-column: 2;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-200);
+  height: var(--layout-topbar-height);
+  padding: 0 var(--spacing-300);
+  background: var(--surface-canvas);
+  border-bottom: var(--border-width-thin) solid var(--border-divider);
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-100);
+  flex: 1 1 auto;
+  max-width: 360px;
+  min-width: 0;
+  height: var(--size-control-md);
+  padding: 0 var(--spacing-150);
+  border: var(--border-width-thin) solid var(--border-default);
+  border-radius: var(--radius-075);
+  background: var(--surface-canvas);
+  color: var(--text-muted);
+}
+.search:focus-within {
+  box-shadow: var(--focus-ring);
+}
+.search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text-primary);
+  text-overflow: ellipsis;
+}
+.search input:focus-visible {
+  /* The box shows the ring (focus-within); a second one inside reads as a double border. */
+  box-shadow: none;
+}
+.search input::placeholder {
+  color: var(--text-muted);
+}
+.kbd {
+  font: inherit;
+  font-size: 11px;
+  padding: 0 6px;
+  border: var(--border-width-thin) solid var(--border-default);
+  border-radius: var(--radius-050);
+}
+
+.topRight {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-200);
+  margin-left: auto;
+}
+
+.iconBtn {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: var(--size-control-md);
+  height: var(--size-control-md);
+  border: 0;
+  border-radius: var(--radius-075);
+  background: transparent;
+  color: var(--text-secondary);
+}
+.iconBtn:hover {
+  background: var(--surface-muted);
+}
+.menuBtn {
+  display: none;
+}
+
+.user {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-100);
+  padding-left: var(--spacing-200);
+  border-left: var(--border-width-thin) solid var(--border-divider);
+}
+.avatar {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-full);
+  background: var(--action-primary-subtle);
+  color: var(--action-primary-default);
+  font-size: 12px;
+  font-weight: 600;
+}
+.userText {
+  display: flex;
+  flex-direction: column;
+  white-space: nowrap;
+}
+.muted {
+  color: var(--text-secondary);
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+  /* 32 px, as every hi-fi frame (D-168). */
+  padding: var(--spacing-400);
+  outline: none;
+}
+
+/* ── Mobile drawer (same navigation, opened from the menu button) ── */
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: var(--overlay-scrim);
+}
+.drawer {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 41;
+  width: min(300px, 85vw);
+  background: var(--surface-canvas);
+  box-shadow: var(--elevation-modal);
+  overflow-y: auto;
+}
+.drawerNav {
+  min-height: 100%;
+}
+.drawerClose {
+  position: absolute;
+  top: var(--spacing-200);
+  right: var(--spacing-200);
+}
+
+/* Laptop: tighter page padding */
+@media (max-width: 1279px) {
+  .content {
+    padding: var(--spacing-300) var(--spacing-400);
+  }
+}
+
+/* Tablet (Figma Layout · Tablet): 72 px icon rail */
+@media (max-width: 1023px) {
+  .shell {
+    --nav-w: 72px;
+  }
+  .nav {
+    align-items: center;
+    padding: var(--spacing-200) var(--spacing-150);
+  }
+  .nav :global(.wordmark) {
+    display: none;
+  }
+  /* Hidden visually but still read out, so each link is named by its own text (and count). */
+  .nav .label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .nav .item {
+    position: relative;
+  }
+  .nav .navCount {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    transform: scale(0.85);
+  }
+  .nav .brand {
+    padding: var(--spacing-050) 0 var(--spacing-100);
+  }
+  .nav .report,
+  .nav .item {
+    width: var(--size-control-md);
+    padding: 0;
+    justify-content: center;
+  }
+  .userText {
+    display: none;
+  }
+  .content {
+    padding: var(--spacing-300);
+  }
+}
+
+/* Mobile (Figma Layout · Mobile): no sidebar, menu button + drawer */
+@media (max-width: 767px) {
+  .shell {
+    --nav-w: 0px;
+  }
+  .nav {
+    display: none;
+  }
+  .menuBtn {
+    display: grid;
+  }
+  .topbar {
+    padding: 0 var(--spacing-200);
+    gap: var(--spacing-100);
+  }
+  .kbd,
+  .user {
+    display: none;
+  }
+  .content {
+    padding: var(--spacing-200);
+  }
+  .shell[data-focus] .topbar {
+    display: none;
+  }
+  .shell[data-focus] .content {
+    padding: 0;
+  }
+}
+
+/* Notifications */
+.iconBtn {
+  position: relative;
+}
+.bellDot {
+  position: absolute;
+  top: 8px;
+  right: 9px;
+  width: 8px;
+  height: 8px;
+  border: 2px solid var(--surface-canvas);
+  border-radius: 50%;
+  background: var(--status-error-icon);
+}
+.notes {
+  z-index: 80;
+  width: min(360px, calc(100vw - 32px));
+  padding: var(--spacing-100) 0;
+  border: var(--border-width-thin) solid var(--border-default);
+  border-radius: var(--radius-100);
+  background: var(--surface-canvas);
+  box-shadow: var(--elevation-overlay);
+}
+.notesHead {
+  padding: var(--spacing-050) var(--spacing-200) var(--spacing-100);
+}
+.notesEmpty {
+  padding: 0 var(--spacing-200) var(--spacing-100);
+}
+.notesList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.note {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--spacing-100) var(--spacing-200);
+  color: var(--text-primary);
+  text-decoration: none;
+}
+.note:hover {
+  background: var(--surface-subtle);
+}

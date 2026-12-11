@@ -1,0 +1,98 @@
+.page {
+  display: grid;
+  gap: var(--spacing-300);
+  max-width: 1136px;
+}
+.sub {
+  color: var(--text-secondary);
+}
+.card {
+  display: grid;
+  gap: var(--spacing-200);
+  padding: var(--layout-card-padding);
+  background: var(--surface-canvas);
+  border: var(--border-width-thin) solid var(--border-default);
+  border-radius: var(--radius-100);
+}
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--spacing-200);
+}
+.swatch {
+  display: grid;
+  gap: var(--spacing-050);
+}
+.chip {
+  height: 48px;
+  border-radius: var(--radius-075);
+  border: var(--border-width-thin) solid var(--border-divider);
+}
+.type {
+  display: grid;
+}
+.typeRow {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  align-items: baseline;
+  gap: var(--spacing-200);
+  padding: var(--spacing-100) 0;
+  border-bottom: var(--border-width-thin) solid var(--border-divider);
+}
+.spacing {
+  display: grid;
+  gap: var(--spacing-100);
+}
+.spaceRow {
+  display: grid;
+  grid-template-columns: 120px auto 1fr;
+  align-items: center;
+  gap: var(--spacing-150);
+}
+.bar {
+  height: 12px;
+  background: var(--chart-bar);
+  border-radius: var(--radius-025);
+}
+.boxes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-300);
+}
+.box {
+  display: grid;
+  place-items: center;
+  width: 140px;
+  height: 80px;
+  background: var(--surface-canvas);
+  border: var(--border-width-thin) solid var(--border-divider);
+}
+@media (max-width: 767px) {
+  .card {
+    padding: var(--spacing-200);
+  }
+  .swatches {
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  }
+  .typeRow {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-050);
+  }
+  .spaceRow {
+    grid-template-columns: 100px auto 1fr;
+  }
+}
+.icons {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: var(--spacing-200);
+}
+.icon {
+  display: grid;
+  justify-items: center;
+  gap: var(--spacing-075);
+  padding: var(--spacing-150);
+  color: var(--text-primary);
+  border: var(--border-width-thin) solid var(--border-divider);
+  border-radius: var(--radius-075);
+}

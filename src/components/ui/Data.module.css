@@ -1,0 +1,331 @@
+.muted {
+  color: var(--text-secondary);
+}
+
+/* Table — header 40 px on surface/subtle, rows 48 px, 16 px cell padding, divider gridlines both ways (D-086) */
+.tableWrap {
+  /* Positioned, so screen-reader-only labels in cells stay inside the scroll area. */
+  position: relative;
+  overflow-x: auto;
+  background: var(--surface-canvas);
+  border: var(--border-width-thin) solid var(--border-default);
+  border-radius: var(--radius-100);
+}
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.th,
+.td {
+  padding: 0 var(--spacing-200);
+  text-align: left;
+  border-bottom: var(--border-width-thin) solid var(--border-divider);
+  border-right: var(--border-width-thin) solid var(--border-divider);
+  white-space: nowrap;
+}
+.th:last-child,
+.td:last-child {
+  border-right: 0;
+}
+.th {
+  height: 40px;
+  background: var(--surface-subtle);
+  color: var(--text-secondary);
+}
+.td {
+  height: 48px;
+  color: var(--text-primary);
+}
+.table tbody tr:last-child .td {
+  border-bottom: 0;
+}
+.right {
+  text-align: right;
+}
+.right .sortBtn {
+  flex-direction: row-reverse;
+}
+.sortBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-050);
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border-radius: var(--radius-025);
+}
+.sortBtn:hover {
+  color: var(--text-primary);
+}
+.flip {
+  transform: rotate(180deg);
+}
+.tr {
+  transition: background-color var(--motion-duration-fast);
+}
+.tr:hover .td {
+  background: var(--surface-subtle);
+}
+.selected .td,
+.selected:hover .td {
+  background: var(--surface-selected);
+}
+.td_number {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.td_link a,
+.td_link button {
+  color: var(--text-link);
+}
+.td_secondary {
+  color: var(--text-secondary);
+}
+
+/* Pagination */
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-200);
+}
+.pages {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-050);
+}
+.page {
+  display: grid;
+  place-items: center;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 var(--spacing-050);
+  border: var(--border-width-thin) solid transparent;
+  border-radius: var(--radius-075);
+  background: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+.page:hover {
+  background: var(--action-tertiary-hover);
+}
+.current,
+.current:hover {
+  background: var(--action-primary-subtle);
+  border-color: var(--border-selected);
+  color: var(--text-link);
+}
+.gap {
+  width: 12px;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+/* Tabs — label padding 10 4, gap 8; selected: text/primary with a 2 px border/selected indicator */
+.tabsRoot {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-300);
+}
+.tabList {
+  display: flex;
+  gap: var(--spacing-300);
+  overflow-x: auto;
+  border-bottom: var(--border-width-thin) solid var(--border-divider);
+  scrollbar-width: none;
+}
+.tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-100);
+  padding: 10px var(--spacing-050) 12px;
+  border: 0;
+  background: none;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  cursor: pointer;
+  border-radius: var(--radius-050) var(--radius-050) 0 0;
+}
+.tab:hover {
+  color: var(--text-primary);
+}
+.tab[data-state='active'] {
+  color: var(--text-primary);
+}
+.tab[data-state='active']::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--border-selected);
+}
+.tabCount {
+  padding: 0 6px;
+  border-radius: var(--radius-full);
+  background: var(--surface-muted);
+  color: var(--text-secondary);
+}
+.tab[data-state='active'] .tabCount {
+  background: var(--action-primary-subtle);
+  color: var(--text-link);
+}
+.tabPanel {
+  outline: none;
+}
+.tabPanel:focus-visible {
+  box-shadow: var(--focus-ring);
+  border-radius: var(--radius-050);
+}
+
+/* Card — radius 8, border default; header padding 16 16 12 24, body padding 0 24 24 */
+.card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--surface-canvas);
+  border: var(--border-width-thin) solid var(--border-default);
+  border-radius: var(--radius-100);
+}
+.cardSelected {
+  border-color: var(--border-selected);
+}
+.cardHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-150);
+  min-height: 60px;
+  padding: var(--spacing-200) var(--spacing-200) var(--spacing-150) var(--layout-card-padding);
+}
+.cardHeader > :first-child {
+  flex: 1;
+  min-width: 0;
+}
+.cardActions {
+  display: flex;
+  gap: var(--spacing-050);
+}
+.cardBody {
+  padding: 0 var(--layout-card-padding) var(--layout-card-padding);
+}
+.cardBodyBare {
+  padding: var(--layout-card-padding);
+}
+
+/* Key figure — padding 16 20, gap 4, radius 8; value in Data/large */
+.kpi {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-050);
+  min-width: 0;
+  padding: var(--spacing-200) 20px;
+  background: var(--surface-canvas);
+  border: var(--border-width-thin) solid var(--border-default);
+  border-radius: var(--radius-100);
+  color: var(--text-primary);
+  text-decoration: none;
+}
+.kpiLink {
+  transition: border-color var(--motion-duration-fast);
+}
+.kpiLink:hover {
+  border-color: var(--border-strong);
+}
+.valueRow {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-100);
+}
+
+/* Breadcrumb — gap 8, chevron 16 */
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.crumbs li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-100);
+  margin-right: var(--spacing-100);
+}
+.crumbSep {
+  color: var(--text-muted);
+}
+.crumbLink {
+  color: var(--text-link);
+  text-decoration: none;
+  border-radius: var(--radius-025);
+}
+.crumbLink:hover {
+  text-decoration: underline;
+}
+
+/* AI suggestion — ai/bg, ai/border, padding 16, gap 12, radius 8 */
+.ai {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-150);
+  padding: var(--spacing-200);
+  background: var(--ai-bg);
+  border: var(--border-width-thin) solid var(--ai-border);
+  border-radius: var(--radius-100);
+}
+.aiHeader {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ai-text);
+}
+.conf {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+.confBars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 10px;
+}
+.confBars > span {
+  width: 3px;
+  border-radius: 1px;
+  background: var(--ai-text);
+}
+.aiValue {
+  color: var(--text-primary);
+}
+.aiActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-100);
+}
+.outcome {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.accepted {
+  color: var(--status-success-text);
+}
+.rejected {
+  color: var(--text-secondary);
+}
+
+/* Long titles wrap instead of forcing the table to scroll; codes, numbers and tags stay on one line. */
+.td_text,
+.td_emphasis {
+  white-space: normal;
+  min-width: 160px;
+  padding-top: var(--spacing-150);
+  padding-bottom: var(--spacing-150);
+}

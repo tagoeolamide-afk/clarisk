@@ -1,0 +1,204 @@
+/* Alert — radius 8, status border all round (no left strip, D-161), body padding 16 (compact 10), gap 12; title in status text, message in text/primary */
+.alert {
+  display: flex;
+  overflow: hidden;
+  border: var(--border-width-thin) solid;
+  border-radius: var(--radius-100);
+}
+.body {
+  display: flex;
+  gap: var(--spacing-150);
+  flex: 1;
+  min-width: 0;
+  padding: var(--spacing-200);
+}
+.compact .body {
+  padding: 10px;
+}
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-050);
+  min-width: 0;
+  color: var(--text-primary);
+}
+.action {
+  margin-top: var(--spacing-050);
+}
+.info {
+  background: var(--status-info-bg);
+  border-color: var(--status-info-border);
+}
+.info .icon {
+  color: var(--status-info-icon);
+}
+.info .title {
+  color: var(--status-info-text);
+}
+.success {
+  background: var(--status-success-bg);
+  border-color: var(--status-success-border);
+}
+.success .icon {
+  color: var(--status-success-icon);
+}
+.success .title {
+  color: var(--status-success-text);
+}
+.warning {
+  background: var(--status-warning-bg);
+  border-color: var(--status-warning-border);
+}
+.warning .icon {
+  color: var(--status-warning-icon);
+}
+.warning .title {
+  color: var(--status-warning-text);
+}
+.error {
+  background: var(--status-error-bg);
+  border-color: var(--status-error-border);
+}
+.error .icon {
+  color: var(--status-error-icon);
+}
+.error .title {
+  color: var(--status-error-text);
+}
+
+/* Toast — inverse surface, radius 8, padding 8 8 8 16, gap 12; icon in the 200 tint of its status */
+.toaster {
+  position: fixed;
+  left: 50%;
+  bottom: var(--spacing-300);
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-100);
+  width: min(440px, calc(100vw - 32px));
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.toast {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-150);
+  width: 100%;
+  min-height: 48px;
+  padding: var(--spacing-100) var(--spacing-100) var(--spacing-100) var(--spacing-200);
+  background: var(--surface-inverse);
+  border-radius: var(--radius-100);
+  box-shadow: var(--elevation-overlay);
+  color: var(--text-inverse);
+  pointer-events: auto;
+  animation: toast-in var(--motion-duration-normal) ease-out;
+}
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+.t_success .toastIcon {
+  color: var(--green-200);
+}
+.t_error .toastIcon {
+  color: var(--red-200);
+}
+.t_info .toastIcon {
+  color: var(--blue-200);
+}
+.toastMsg {
+  flex: 1;
+  min-width: 0;
+}
+.toastAction {
+  padding: 6px var(--spacing-100);
+  border: 0;
+  border-radius: var(--radius-075);
+  background: transparent;
+  color: var(--blue-200);
+}
+.toastAction:hover {
+  background: rgb(255 255 255 / 0.08);
+}
+.toastClose {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: var(--radius-075);
+  background: transparent;
+  color: var(--text-inverse);
+}
+.toastClose:hover {
+  background: rgb(255 255 255 / 0.08);
+}
+
+/* Empty state — padding 48 32, gap 12, centred; 32 px icon in text/secondary with no container (D-156) */
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-150);
+  padding: var(--spacing-600) var(--spacing-400);
+  text-align: center;
+}
+.emptyIcon {
+  color: var(--text-secondary);
+}
+.emptyBody {
+  max-width: 416px;
+  color: var(--text-secondary);
+}
+.emptyAction {
+  margin-top: var(--spacing-050);
+}
+
+/* Tooltip — inverse bubble, padding 6 8, radius 6, Body/small. Wraps past 280 px. */
+.tip {
+  z-index: 90;
+  max-width: 280px;
+  padding: 6px var(--spacing-100);
+  background: var(--surface-inverse);
+  color: var(--text-inverse);
+  border-radius: var(--radius-075);
+  animation: tipIn var(--motion-duration-fast) ease-out;
+}
+.tipArrow {
+  fill: var(--surface-inverse);
+}
+@keyframes tipIn {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tip {
+    animation: none;
+  }
+}
+
+.spinner {
+  display: inline-flex;
+  color: var(--text-secondary);
+}
+.spin {
+  animation: spin 0.9s linear infinite;
+}
+.skeleton {
+  display: block;
+  background: linear-gradient(90deg, var(--surface-muted) 0%, var(--surface-subtle) 50%, var(--surface-muted) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}

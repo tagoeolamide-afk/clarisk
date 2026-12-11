@@ -1,0 +1,114 @@
+/* T06 Close incident panel and the closure decision card. */
+.muted {
+  color: var(--text-secondary);
+}
+.warn {
+  color: var(--status-warning-text);
+}
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-250);
+}
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-150);
+}
+.summary {
+  padding: var(--spacing-150) var(--spacing-200);
+  border-radius: var(--radius-075);
+  background: var(--surface-subtle);
+}
+.summaryTop {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-100);
+  margin-bottom: var(--spacing-050);
+}
+.checks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-100);
+  margin-top: var(--spacing-100);
+}
+.checks li {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-100);
+}
+.ok {
+  color: var(--status-success-text);
+}
+.notOk {
+  color: var(--status-warning-text);
+}
+.quote {
+  padding: var(--spacing-150) var(--spacing-200);
+  border-radius: var(--radius-075);
+  background: var(--surface-subtle);
+}
+.preview {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-100);
+  padding: var(--spacing-200);
+  border: var(--border-width-thin) dashed var(--border-strong);
+  border-radius: var(--radius-100);
+}
+.previewTop {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-150);
+}
+.demoFill {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-150);
+  padding: var(--spacing-100) var(--spacing-150);
+  border: var(--border-width-thin) dashed var(--border-strong);
+  border-radius: var(--radius-075);
+  background: var(--surface-subtle);
+  color: var(--text-secondary);
+}
+.demoFill button {
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--text-link);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-150);
+}
+.buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--spacing-100);
+}
+
+/* Closure decision */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--spacing-200);
+  margin-bottom: var(--spacing-200);
+}
+.grid dd,
+.texts dd {
+  margin-top: 2px;
+}
+.texts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-150);
+}
+@media (max-width: 640px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

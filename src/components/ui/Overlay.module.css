@@ -1,0 +1,174 @@
+.muted {
+  color: var(--text-secondary);
+}
+.scrim,
+.scrimLight {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: var(--overlay-scrim);
+  animation: fade var(--motion-duration-normal) ease-out;
+}
+.scrimLight {
+  background: rgb(15 23 42 / 0.24);
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Modal — 560 wide, radius 8; header 20 16 8 24 (Title/large), body 0 24 24, footer 16 24 on surface/subtle */
+.modal {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  z-index: 41;
+  display: flex;
+  flex-direction: column;
+  width: min(560px, calc(100vw - 32px));
+  max-height: calc(100vh - 64px);
+  background: var(--surface-canvas);
+  border: var(--border-width-thin) solid var(--border-default);
+  border-radius: var(--radius-100);
+  box-shadow: var(--elevation-modal);
+  transform: translate(-50%, -50%);
+  overflow: hidden;
+  animation: pop var(--motion-duration-normal) ease-out;
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -48%) scale(0.98);
+  }
+}
+.modalHeader {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-200);
+  padding: 20px var(--spacing-200) var(--spacing-100) var(--spacing-300);
+}
+.modalHeader > :first-child {
+  flex: 1;
+  padding-top: 2px;
+}
+.modalBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-200);
+  padding: 0 var(--spacing-300) var(--spacing-300);
+  overflow-y: auto;
+  color: var(--text-secondary);
+}
+.modalFooter {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--spacing-150);
+  padding: var(--spacing-200) var(--spacing-300);
+  background: var(--surface-subtle);
+  border-top: var(--border-width-thin) solid var(--border-divider);
+}
+.footerNote {
+  flex: 1;
+  margin-right: auto;
+}
+@media (max-width: 767px) {
+  .modalFooter {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+  .modalFooter > * {
+    width: 100%;
+  }
+}
+
+/* Side panel — 400 px (375 on mobile tokens), full height, scrolling body, sticky footer */
+.panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 41;
+  display: flex;
+  flex-direction: column;
+  width: min(var(--layout-panel-width), 100vw);
+  background: var(--surface-canvas);
+  border-left: var(--border-width-thin) solid var(--border-default);
+  box-shadow: var(--elevation-modal);
+  animation: slide var(--motion-duration-normal) ease-out;
+}
+@keyframes slide {
+  from {
+    transform: translateX(24px);
+    opacity: 0;
+  }
+}
+.panelHeader {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-200);
+  padding: 20px var(--spacing-200) var(--spacing-200) var(--spacing-300);
+  border-bottom: var(--border-width-thin) solid var(--border-divider);
+}
+.panelTitle {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-025);
+}
+.panelBody {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-300);
+  padding: var(--spacing-300);
+  overflow-y: auto;
+}
+.panelFooter {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--spacing-150);
+  padding: var(--spacing-200) var(--spacing-300);
+  background: var(--surface-subtle);
+  border-top: var(--border-width-thin) solid var(--border-divider);
+}
+
+/* Menu — 256 wide, padding 8, radius 8; items 36 px, padding 8 12, radius 4 */
+.menu {
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  width: 256px;
+  padding: var(--spacing-100);
+  background: var(--surface-canvas);
+  border: var(--border-width-thin) solid var(--border-default);
+  border-radius: var(--radius-100);
+  box-shadow: var(--elevation-overlay);
+}
+.menuItem {
+  padding: var(--spacing-100) var(--spacing-150);
+  border: 0;
+  border-radius: var(--radius-050);
+  background: transparent;
+  color: var(--text-primary);
+  text-align: left;
+  cursor: pointer;
+}
+.menuItem:hover,
+.menuItem:focus-visible {
+  background: var(--surface-subtle);
+}
+.danger {
+  color: var(--text-error);
+}
+.divider {
+  height: 1px;
+  margin: var(--spacing-050) 0;
+  border: 0;
+  background: var(--border-divider);
+}
+.note {
+  padding: var(--spacing-100) var(--spacing-150) var(--spacing-050);
+  color: var(--text-secondary);
+}

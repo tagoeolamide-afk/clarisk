@@ -1,0 +1,69 @@
+.page {
+  display: grid;
+  place-items: start center;
+  min-height: 100vh;
+  padding: 12vh var(--spacing-200) var(--spacing-400);
+  background: var(--surface-subtle);
+}
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-300);
+  width: min(400px, 100%);
+}
+.brand {
+  display: flex;
+  justify-content: center;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-250);
+  padding: var(--spacing-400);
+  border: var(--border-width-thin) solid var(--border-default);
+  border-radius: var(--radius-100);
+  background: var(--surface-canvas);
+}
+.card h1 {
+  margin: 0 0 var(--spacing-050);
+}
+.muted {
+  margin: 0;
+  color: var(--text-secondary);
+}
+.submit {
+  width: 100%;
+}
+/* Prototype-only, set apart with a dashed border as the old demo bar was (D-157). */
+.demo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-150);
+  padding: var(--spacing-250);
+  border: var(--border-width-thin) dashed var(--border-strong);
+  border-radius: var(--radius-100);
+}
+.demo > * {
+  width: 100%;
+}
+.demo > button {
+  width: auto;
+}
+.tag {
+  margin: 0;
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+@media (max-width: 767px) {
+  .page {
+    padding-top: var(--spacing-400);
+  }
+  .card {
+    padding: var(--spacing-300);
+  }
+}

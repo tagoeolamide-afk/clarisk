@@ -1,0 +1,165 @@
+/* Button — md 40 px (padding 16, gap 8), sm 32 px (padding 12, gap 6), radius 6, Label/medium */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-100);
+  height: var(--size-control-md);
+  padding: 0 var(--spacing-200);
+  border: var(--border-width-thin) solid transparent;
+  border-radius: var(--radius-075);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--motion-duration-fast),
+    border-color var(--motion-duration-fast);
+}
+.sm {
+  height: var(--size-control-sm);
+  padding: 0 var(--spacing-150);
+  gap: 6px;
+}
+
+.primary {
+  background: var(--action-primary-default);
+  color: var(--action-primary-text);
+}
+.primary:hover {
+  background: var(--action-primary-hover);
+}
+.primary:active {
+  background: var(--action-primary-pressed);
+}
+
+.secondary {
+  background: var(--action-secondary-default);
+  border-color: var(--action-secondary-border);
+  color: var(--action-secondary-text);
+}
+.secondary:hover {
+  background: var(--action-secondary-hover);
+}
+.secondary:active {
+  background: var(--action-secondary-pressed);
+}
+
+.tertiary {
+  background: transparent;
+  color: var(--action-tertiary-text);
+}
+.tertiary:hover {
+  background: var(--action-tertiary-hover);
+}
+.tertiary:active {
+  background: var(--action-tertiary-pressed);
+}
+.tertiary:focus-visible {
+  background: var(--surface-canvas);
+}
+
+.destructive {
+  background: var(--action-destructive-default);
+  color: var(--action-destructive-text);
+}
+.destructive:hover {
+  background: var(--action-destructive-hover);
+}
+.destructive:active {
+  background: var(--action-destructive-pressed);
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  color: var(--text-disabled);
+}
+.primary:disabled,
+.destructive:disabled {
+  background: var(--action-primary-disabled);
+}
+.secondary:disabled {
+  background: var(--action-secondary-disabled);
+  border-color: var(--border-divider);
+}
+.tertiary:disabled {
+  background: transparent;
+}
+
+.loading {
+  cursor: progress;
+}
+.spin {
+  animation: spin 0.9s linear infinite;
+}
+
+/* Icon button — 40 / 32 square, Secondary (outlined, icon text/primary) or Tertiary (bare, icon text/secondary) */
+.iconBtn {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: var(--size-control-md);
+  height: var(--size-control-md);
+  padding: 0;
+  border: var(--border-width-thin) solid transparent;
+  border-radius: var(--radius-075);
+  cursor: pointer;
+  transition: background-color var(--motion-duration-fast);
+}
+.iconSm {
+  width: var(--size-control-sm);
+  height: var(--size-control-sm);
+}
+.i_secondary {
+  background: var(--action-secondary-default);
+  border-color: var(--action-secondary-border);
+  color: var(--text-primary);
+}
+.i_secondary:hover {
+  background: var(--action-secondary-hover);
+}
+.i_tertiary {
+  background: transparent;
+  color: var(--text-secondary);
+}
+.i_tertiary:hover {
+  background: var(--action-tertiary-hover);
+}
+.iconBtn:disabled {
+  color: var(--text-disabled);
+  cursor: not-allowed;
+  background: transparent;
+}
+
+/* Link — Body/medium, text/link, underlined; hover primary/hover, visited primary/pressed */
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-050);
+  color: var(--text-link);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  border-radius: var(--radius-025);
+}
+.link:hover {
+  color: var(--action-primary-hover);
+}
+a.link:visited {
+  color: var(--action-primary-pressed);
+}
+.linkButton {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* Button with badge — sm secondary, padding 0 6 0 12 */
+.withBadge {
+  padding: 0 6px 0 var(--spacing-150);
+  gap: var(--spacing-100);
+}

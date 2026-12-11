@@ -1,0 +1,297 @@
+/* T07 My tasks and the update-request reply. */
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-250);
+  min-width: 0;
+  max-width: 1120px;
+}
+.page h1,
+.page h2 {
+  outline: none;
+}
+.head p {
+  margin-top: var(--spacing-050);
+}
+.muted {
+  color: var(--text-secondary);
+}
+.late {
+  color: var(--status-error-text);
+}
+
+/* Review queue link card (MT-05) */
+.queueCard {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-150);
+  padding: var(--spacing-150) var(--spacing-200);
+  border: var(--border-width-thin) solid var(--status-info-border);
+  border-radius: var(--radius-100);
+  background: var(--status-info-bg);
+  color: var(--text-primary);
+  text-decoration: none;
+}
+.queueCard > svg {
+  color: var(--status-info-icon);
+  flex: none;
+}
+.queueCard:hover .queueLink {
+  text-decoration: underline;
+}
+.queueLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-050);
+  margin-left: auto;
+  color: var(--text-link);
+  white-space: nowrap;
+}
+
+/* Groups */
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-100);
+}
+.groupHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-100);
+}
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-050);
+  margin-left: auto;
+  padding: var(--spacing-050) var(--spacing-100);
+  border: 0;
+  border-radius: var(--radius-075);
+  background: none;
+  color: var(--text-link);
+  cursor: pointer;
+}
+.toggle:hover {
+  background: var(--surface-subtle);
+}
+.list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  border: var(--border-width-thin) solid var(--border-default);
+  border-radius: var(--radius-100);
+  background: var(--surface-canvas);
+  list-style: none;
+}
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 190px 110px 168px;
+  align-items: center;
+  gap: var(--spacing-200);
+  padding: var(--spacing-200);
+}
+.row + .row {
+  border-top: var(--border-width-thin) solid var(--border-divider);
+}
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-050);
+  min-width: 0;
+}
+.titleLine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--spacing-100);
+}
+.type {
+  padding: 1px var(--spacing-075, 6px);
+  border-radius: var(--radius-050);
+  background: var(--surface-subtle);
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.ref {
+  color: var(--text-link);
+  white-space: nowrap;
+}
+.reason,
+.quote {
+  margin-top: var(--spacing-050);
+  padding: var(--spacing-100) var(--spacing-150);
+  border-radius: var(--radius-075);
+  background: var(--surface-subtle);
+  color: var(--text-primary);
+}
+.status {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-050);
+}
+.tag {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 var(--spacing-100);
+  border: var(--border-width-thin) solid var(--border-default);
+  border-radius: var(--radius-050);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+.due {
+  white-space: nowrap;
+}
+.next {
+  display: flex;
+  justify-content: flex-end;
+  text-align: right;
+}
+
+@media (max-width: 1023px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr) 170px;
+    grid-template-areas: 'main status' 'due next';
+  }
+  .main {
+    grid-area: main;
+  }
+  .status {
+    grid-area: status;
+  }
+  .due {
+    grid-area: due;
+  }
+  .next {
+    grid-area: next;
+  }
+}
+@media (max-width: 599px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'main' 'status' 'due' 'next';
+    gap: var(--spacing-100);
+  }
+  .next {
+    justify-content: flex-start;
+  }
+  .queueCard {
+    flex-wrap: wrap;
+  }
+  .queueLink {
+    margin-left: 0;
+  }
+}
+
+/* Update request reply (T07 Update Request Reply) */
+.message {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-050);
+  padding: var(--spacing-150) var(--spacing-200);
+  border-radius: var(--radius-100);
+  background: var(--surface-subtle);
+}
+.overline {
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.cellPicker {
+  min-width: 150px;
+}
+.cellPicker > label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.statusCell {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-050);
+}
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-250);
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-100);
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-050);
+  height: 32px;
+  padding: 0 var(--spacing-150);
+  border: var(--border-width-thin) solid var(--border-default);
+  border-radius: var(--radius-full);
+  background: var(--surface-canvas);
+  color: var(--text-primary);
+  cursor: pointer;
+}
+.chip:hover {
+  background: var(--surface-subtle);
+}
+.chip[aria-pressed='true'] {
+  border-color: var(--border-selected);
+  background: var(--status-info-bg);
+  color: var(--status-info-text);
+}
+.fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-100);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.legend {
+  padding: 0;
+  margin-bottom: var(--spacing-050);
+}
+.req {
+  margin-left: 2px;
+  color: var(--status-error-text);
+}
+.formFoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-150);
+  padding-top: var(--spacing-200);
+  border-top: var(--border-width-thin) solid var(--border-divider);
+}
+.replyGrid {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: var(--spacing-100) var(--spacing-200);
+  margin: 0;
+}
+.replyGrid dt {
+  color: var(--text-secondary);
+}
+.replyGrid dd {
+  margin: 0;
+}
+@media (max-width: 599px) {
+  .replyGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+  .replyGrid dd {
+    margin-bottom: var(--spacing-100);
+  }
+}
+.below { margin-top: var(--spacing-200); }
