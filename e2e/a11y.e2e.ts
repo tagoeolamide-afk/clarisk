@@ -188,3 +188,25 @@ test('keyboard: Edit permissions moves focus into edit mode and Cancel brings it
   await page.keyboard.press('Enter');
   await expect(page.getByRole('button', { name: 'Edit permissions' })).toBeFocused();
 });
+
+test('keyboard: top search suggests as you type; results only on Enter (D-186)', async ({ page }) => {
+  await openAs(page, 'amaka', '/incidents');
+  const box = page.getByRole('combobox', { name: 'Search' });
+  await box.focus();
+  await page.keyboard.type('s');
+  await expect(page.getByRole('listbox', { name: 'Suggestions' })).toHaveCount(0);
+  await page.keyboard.type('kim');
+  await expect(page.getByRole('option', { name: /INC-0039/ })).toBeVisible();
+  await expect(page).toHaveURL(/\/incidents$/);
+  await page.keyboard.press('ArrowDown');
+  await expect(box).toHaveAttribute('aria-activedescendant', 'top-search-option-0');
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/\/incidents\/INC-0039$/);
+  await box.focus();
+  await page.keyboard.type('card');
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('listbox', { name: 'Suggestions' })).toHaveCount(0);
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/\/incidents\?q=card/);
+  expect(await axe(page)).toEqual([]);
+});

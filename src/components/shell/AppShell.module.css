@@ -124,6 +124,7 @@
 }
 
 .search {
+  position: relative;
   display: flex;
   align-items: center;
   gap: var(--spacing-100);
@@ -155,6 +156,63 @@
 }
 .search input::placeholder {
   color: var(--text-muted);
+}
+/* Suggestions under the top search (D-186): the menu surface, grouped, the typed part in bold. */
+.suggest {
+  position: absolute;
+  top: calc(100% + var(--spacing-050));
+  left: 0;
+  z-index: 60;
+  width: max(100%, 420px);
+  max-width: calc(100vw - 2 * var(--spacing-200));
+  padding: var(--spacing-100);
+  background: var(--surface-canvas);
+  border: var(--border-width-thin) solid var(--border-default);
+  border-radius: var(--radius-100);
+  box-shadow: var(--elevation-overlay);
+}
+.suggestList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.suggestGroup {
+  margin: var(--spacing-100) var(--spacing-100) var(--spacing-050);
+  color: var(--text-secondary);
+}
+.suggestItem {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--spacing-100);
+  border-radius: var(--radius-050);
+  cursor: pointer;
+}
+.suggestActive {
+  background: var(--surface-selected);
+  box-shadow: inset 0 0 0 var(--border-width-thin) var(--border-selected);
+}
+.suggestTitle {
+  overflow: hidden;
+  color: var(--text-primary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.suggestTitle strong {
+  font-weight: 600;
+}
+.suggestMeta {
+  color: var(--text-secondary);
+}
+.suggestEmpty {
+  margin: var(--spacing-100);
+  color: var(--text-secondary);
+}
+.suggestFoot {
+  margin: var(--spacing-100) var(--spacing-100) 0;
+  padding-top: var(--spacing-100);
+  border-top: var(--border-width-thin) solid var(--border-divider);
+  color: var(--text-secondary);
 }
 .kbd {
   font: inherit;
