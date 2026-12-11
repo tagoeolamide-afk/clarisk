@@ -1,6 +1,6 @@
 // Overlays — Figma "Modal" (Default/Destructive), the docked side Panel (triage, decision, AI; 400 px from
 // layout/panel-width), and "Menu". All three trap focus, close with Escape, and return focus to their trigger.
-import { useRef, type ReactNode } from 'react';
+import { useRef, type KeyboardEvent, type ReactNode } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
 import * as Popover from '@radix-ui/react-popover';
 import { Button, IconButton } from './Button';
@@ -120,22 +120,44 @@ export function Panel({ open, onOpenChange, title, subtitle, children, footer, w
 export type MenuEntry = { label: string; onSelect: () => void; destructive?: boolean } | 'divider' | { note: string };
 
 /** Overflow menu (the "More" icon button). Items close the menu when chosen. */
+/** ARIA menu keys: arrows move between items (wrapping), Home and End jump, a letter jumps to the next item starting
+ *  with it. Tab leaves the menu (Radix closes it); Escape closes and returns focus to the trigger. */
+function onMenuKey(e: KeyboardEvent<HTMLDivElement>) {
+  const items = Array.from(e.currentTarget.querySelectorAll<HTMLButtonElement>('[role="menuitem"]:not(:disabled)'));
+  if (!items.length) return;
+  const at = items.indexOf(document.activeElement as HTMLButtonElement);
+  const go = (n: number) => {
+    e.preventDefault();
+    items[(n + items.length) % items.length].focus();
+  };
+  if (e.key === 'ArrowDown') go(at + 1);
+  else if (e.key === 'ArrowUp') go(at < 0 ? items.length - 1 : at - 1);
+  else if (e.key === 'Home') go(0);
+  else if (e.key === 'End') go(items.length - 1);
+  else if (e.key.length === 1 && /\S/.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey) {
+    const k = e.key.toLowerCase();
+    const order = [...items.slice(at + 1), ...items.slice(0, at + 1)];
+    const hit = order.find((b) => (b.textContent ?? '').trim().toLowerCase().startsWith(k));
+    if (hit) go(items.indexOf(hit));
+  }
+}
+
 export function Menu({ trigger, items, label }: { trigger: ReactNode; items: MenuEntry[]; label: string }) {
   return (
     <Popover.Root>
       <Popover.Trigger asChild>{trigger}</Popover.Trigger>
       <Popover.Portal>
-        <Popover.Content className={s.menu} align="end" sideOffset={4} aria-label={label}>
+        <Popover.Content className={s.menu} align="end" sideOffset={4} role="menu" aria-label={label} onKeyDown={onMenuKey}>
           {items.map((it, i) =>
             it === 'divider' ? (
-              <hr key={i} className={s.divider} />
+              <hr key={i} className={s.divider} role="separator" />
             ) : 'note' in it ? (
-              <p key={i} className={`t-body-small ${s.note}`}>
+              <p key={i} className={`t-body-small ${s.note}`} role="none">
                 {it.note}
               </p>
             ) : (
               <Popover.Close asChild key={it.label}>
-                <button type="button" className={`t-body-medium ${s.menuItem} ${it.destructive ? s.danger : ''}`} onClick={it.onSelect}>
+                <button type="button" role="menuitem" className={`t-body-medium ${s.menuItem} ${it.destructive ? s.danger : ''}`} onClick={it.onSelect}>
                   {it.label}
                 </button>
               </Popover.Close>

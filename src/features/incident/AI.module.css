@@ -139,3 +139,6 @@
   border-radius: var(--radius-050);
   background: var(--ai-bg);
 }
+
+/* Focus lands on the heading when the dock opens; no ring on a programmatic, non-interactive target. */
+.dockTitle:focus { outline: none; }

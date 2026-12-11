@@ -3,7 +3,7 @@
 // unless the person is on the investigation team.
 import { useEffect, useRef, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
-import { Alert, Breadcrumb, Button, Card, Checkbox, FileUpload, SeverityBadge, StatusPill, Textarea, toast } from '../../components/ui';
+import { Alert, Breadcrumb, Button, Card, Checkbox, FileUpload, SeverityBadge, StatusPill, Textarea, toast, useInlineFocus } from '../../components/ui';
 import type { UploadedFile } from '../../components/ui';
 import { Icon } from '../../components/icon/Icon';
 import { can, canSeeInvestigation } from '../../domain/access';
@@ -313,6 +313,7 @@ function SubmitEvidence({ a }: { a: Action }) {
 function Progress({ a, canAdd, autoOpen }: { a: Action; canAdd: boolean; autoOpen?: boolean }) {
   const run = useDemo((st) => st.run);
   const [open, setOpen] = useState(!!autoOpen && canAdd);
+  useInlineFocus(open, 'progress');
   const [text, setText] = useState('');
   const [error, setError] = useState<string>();
   const [saving, setSaving] = useState(false);
@@ -333,14 +334,16 @@ function Progress({ a, canAdd, autoOpen }: { a: Action; canAdd: boolean; autoOpe
       actions={
         canAdd &&
         !open && (
-          <Button variant="secondary" size="sm" onClick={() => setOpen(true)}>
-            Add note
-          </Button>
+          <span data-inline-trigger="progress">
+            <Button variant="secondary" size="sm" onClick={() => setOpen(true)}>
+              Add note
+            </Button>
+          </span>
         )
       }
     >
       {open && (
-        <div className={`${s.form} ${s.small}`}>
+        <div className={`${s.form} ${s.small}`} data-inline-form="progress">
           <Textarea label="Progress note" required rows={2} value={text} onChange={(e) => { setText(e.target.value); setError(undefined); }} error={error} />
           <div className={s.panelButtons}>
             <Button variant="secondary" onClick={() => setOpen(false)} disabled={saving}>

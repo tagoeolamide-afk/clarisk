@@ -118,3 +118,73 @@ test('keyboard: permission switches toggle with Space in edit mode', async ({ pa
   await expect(sw).toHaveAttribute('aria-checked', 'false');
   await expect(page.getByRole('button', { name: 'Review 1 change' })).toBeVisible();
 });
+
+// ── Keyboard fixes found by a keyboard-only run of the walkthrough (D-184) ──
+const focused = (page: import('@playwright/test').Page) =>
+  page.evaluate(() => (document.activeElement?.getAttribute('aria-label') || document.activeElement?.textContent || document.activeElement?.tagName || '').trim());
+
+test('keyboard: row menus move with arrows, Home and End; Escape returns to the trigger', async ({ page }) => {
+  await openAs(page, 'amaka', '/incidents');
+  const trigger = page.getByRole('button', { name: /^More for INC-/ }).first();
+  await trigger.focus();
+  await page.keyboard.press('Enter');
+  const menu = page.getByRole('menu');
+  await expect(menu.getByRole('menuitem').first()).toBeFocused();
+  await page.keyboard.press('ArrowDown');
+  await expect(menu.getByRole('menuitem').nth(1)).toBeFocused();
+  await page.keyboard.press('End');
+  await expect(menu.getByRole('menuitem').last()).toBeFocused();
+  await page.keyboard.press('ArrowDown');
+  await expect(menu.getByRole('menuitem').first()).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(trigger).toBeFocused();
+});
+
+test('keyboard: filter chips open a menu that arrows move through', async ({ page }) => {
+  await openAs(page, 'amaka', '/incidents');
+  await page.getByRole('button', { name: /^Severity: All/ }).focus();
+  await page.keyboard.press('Enter');
+  await page.keyboard.press('ArrowDown');
+  await expect(page.getByRole('menuitem', { name: 'Critical' })).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/severity=Critical/);
+});
+
+test('keyboard: the AI assistant takes focus when it opens and gives it back when it closes', async ({ page }) => {
+  await openAs(page, 'amaka', '/incidents/INC-0040');
+  const open = page.getByRole('button', { name: 'Open AI assistant' });
+  await open.focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#ai-dock-title')).toBeFocused();
+  await page.keyboard.press('Tab');
+  expect(await focused(page)).not.toBe('BODY');
+  await page.getByRole('button', { name: 'Close AI assistant' }).focus();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('button', { name: 'Open AI assistant' })).toBeFocused();
+});
+
+test('keyboard: each triage step puts focus on its question, then its choices', async ({ page }) => {
+  await openAs(page, 'amaka', '/incidents/INC-0040');
+  await page.getByRole('button', { name: /Start triage/ }).first().focus();
+  await page.keyboard.press('Enter');
+  const triage = page.getByRole('dialog', { name: 'Triage INC-0040' });
+  await triage.getByRole('radio', { name: /^Operational/ }).focus();
+  await page.keyboard.press('Space');
+  await triage.getByRole('button', { name: 'Next: Severity' }).focus();
+  await page.keyboard.press('Enter');
+  await expect(triage.getByRole('heading', { name: 'How severe is it?' })).toBeFocused();
+  await page.keyboard.press('Tab');
+  // The first stop after the question is inside the step (a suggestion or a severity), not the footer.
+  expect(await focused(page)).not.toMatch(/^Next:|^Back$|Close panel/);
+});
+
+test('keyboard: Edit permissions moves focus into edit mode and Cancel brings it back', async ({ page }) => {
+  await openAs(page, 'kemi', '/admin');
+  await page.getByRole('button', { name: 'Edit permissions' }).focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('[data-inline-form="permissions"]')).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('button', { name: 'Cancel' })).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('button', { name: 'Edit permissions' })).toBeFocused();
+});

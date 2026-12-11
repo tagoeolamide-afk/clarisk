@@ -164,7 +164,7 @@ test('report to closure, with errors and restricted pages', async ({ page }) => 
   await expect(page).toHaveURL(/\/dashboard/);
   await clean(page);
   await page.getByRole('button', { name: /^Severity/ }).first().click();
-  await page.getByRole('dialog', { name: 'Severity' }).getByRole('button', { name: 'High', exact: true }).click();
+  await page.getByRole('menu', { name: 'Severity' }).getByRole('menuitem', { name: 'High', exact: true }).click();
   await expect(page).toHaveURL(/severity=High/);
   await (await profile(page)).getByRole('button', { name: /^Try a restricted page/ }).click();
   await expect(page.getByRole('heading', { level: 1 })).toContainText(/restricted|access/i);

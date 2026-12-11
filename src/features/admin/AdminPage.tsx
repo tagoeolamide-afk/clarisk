@@ -3,7 +3,7 @@
 import { useTopSearch } from '../../components/shell/TopBarTools';
 import { useEffect, useRef, useState } from 'react';
 import { NavLink, Navigate, useParams, useSearchParams } from 'react-router-dom';
-import { Button, Card, IconButton, Menu, Select, Switch, Table, Td, TextInput, Th, Tr, toast } from '../../components/ui';
+import { Button, Card, IconButton, Menu, Select, Switch, Table, Td, TextInput, Th, Tr, toast, useInlineFocus } from '../../components/ui';
 import { Icon } from '../../components/icon/Icon';
 import { cellValue, permissionGroups, roleHeadcount, roleOrder, roleColumn, roleScope, roleTitle, ruleDefs, ruleGroups, ruleText, severityDefinitions, type PermissionRow, type RuleDef } from '../../domain/config';
 import { withdrawConfigChange } from '../../domain/lifecycle';
@@ -29,6 +29,7 @@ export function AdminPage() {
   const section = sections.find((x) => x.path === rest.split('/')[0]);
   const heading = useRef<HTMLHeadingElement>(null);
   const [editing, setEditing] = useState(false);
+  useInlineFocus(editing, 'permissions');
   useEffect(() => heading.current?.focus({ preventScroll: true }), [section?.path]);
   if (!section) return <Navigate to="/admin/roles" replace />;
 
@@ -43,9 +44,11 @@ export function AdminPage() {
           <p className={`t-body-medium ${s.muted}`}>{section.subtitle(permissionCount)}</p>
         </div>
         {section.path === 'roles' && !editing && (
-          <Button variant="secondary" icon="Edit" onClick={() => setEditing(true)}>
-            Edit permissions
-          </Button>
+          <span data-inline-trigger="permissions">
+            <Button variant="secondary" icon="Edit" onClick={() => setEditing(true)}>
+              Edit permissions
+            </Button>
+          </span>
         )}
       </header>
 
@@ -135,7 +138,7 @@ function Roles({ editing, setEditing }: { editing: boolean; setEditing: (v: bool
   return (
     <>
       {editing && (
-        <div className={s.editBar} role="status">
+        <div className={s.editBar} role="status" tabIndex={-1} data-inline-form="permissions">
           <span className="t-body-medium-emphasized">Editing · {n === 0 ? 'no changes yet' : `${n} unsaved ${n === 1 ? 'change' : 'changes'}`}</span>
           <span className={`t-body-small ${s.muted}`}>Switch a permission on or off; where it has a scope, choose it beside the switch. Locked ones are required by the brief.</span>
           <span className={s.editActions}>

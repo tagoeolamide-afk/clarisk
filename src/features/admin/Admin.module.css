@@ -464,3 +464,6 @@ td .beforeAfter {
 .cellChanged {
   background: var(--blue-50);
 }
+
+/* Focus lands on the edit bar when editing starts; it is a status region, not a control. */
+.editBar:focus { outline: none; }

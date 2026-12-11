@@ -2,7 +2,7 @@
 // the actions this investigation created, and restricted investigation evidence.
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Button, Card, DatePicker, FileUpload, IconButton, Modal, RadioGroup, StatusPill, Table, Td, TextInput, Textarea, Th, TimePicker, Tr, fmtSize, toast } from '../../components/ui';
+import { Button, Card, DatePicker, FileUpload, IconButton, Modal, RadioGroup, StatusPill, Table, Td, TextInput, Textarea, Th, TimePicker, Tr, fmtSize, toast, useInlineFocus } from '../../components/ui';
 import type { UploadedFile } from '../../components/ui';
 import { Icon } from '../../components/icon/Icon';
 import { can } from '../../domain/access';
@@ -88,6 +88,7 @@ export function InvestigationTab({ i, onAddAction }: { i: Incident; onAddAction:
 function Findings({ i, canEdit, updated }: { i: Incident; canEdit: boolean; updated?: string }) {
   const run = useDemo((st) => st.run);
   const [editing, setEditing] = useState(false);
+  useInlineFocus(editing, 'findings');
   const [text, setText] = useState(i.investigation.findings);
   const [error, setError] = useState<string>();
   const [saving, setSaving] = useState(false);
@@ -119,14 +120,16 @@ function Findings({ i, canEdit, updated }: { i: Incident; canEdit: boolean; upda
         canEdit &&
         !editing &&
         i.investigation.findings && (
-          <Button variant="tertiary" size="sm" onClick={start}>
-            Edit
-          </Button>
+          <span data-inline-trigger="findings">
+            <Button variant="tertiary" size="sm" onClick={start}>
+              Edit
+            </Button>
+          </span>
         )
       }
     >
       {editing ? (
-        <div className={s.form}>
+        <div className={s.form} data-inline-form="findings">
           <Textarea label="What did the investigation find?" required value={text} onChange={(e) => setText(e.target.value)} error={error} rows={5} />
           <div className={s.formButtons}>
             <Button variant="secondary" onClick={() => setEditing(false)} disabled={saving}>
@@ -145,7 +148,11 @@ function Findings({ i, canEdit, updated }: { i: Incident; canEdit: boolean; upda
       ) : (
         <div className={s.empty}>
           <p className={`t-body-medium ${s.muted}`}>No findings recorded yet.</p>
-          {canEdit && <Button onClick={start}>Record findings</Button>}
+          {canEdit && (
+            <span data-inline-trigger="findings">
+              <Button onClick={start}>Record findings</Button>
+            </span>
+          )}
         </div>
       )}
     </Card>

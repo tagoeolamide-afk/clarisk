@@ -1,7 +1,7 @@
 // T04 Triage panel: Category → Severity → Investigator → Confirm (TC02).
 // The AI suggestion sits beside each choice; choosing its value records it as accepted, choosing another records
 // that the person changed it (T09, TC07). Nothing reaches the record until "Confirm triage".
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AISuggestion, Alert, Button, RadioGroup, Textarea, toast } from '../../components/ui';
 import { Icon } from '../../components/icon/Icon';
 import { confirmTriage, decideSuggestion, escalate } from '../../domain/lifecycle';
@@ -63,6 +63,14 @@ export function TriagePanel({ i, open, onClose }: { i: Incident; open: boolean; 
   useEffect(() => {
     drafts.set(i.ref, d);
   }, [d, i.ref]);
+  // Keyboard: moving between steps puts focus on the new step's question, not on the next "Next" button,
+  // so the step's choices come first in the Tab order and screen readers announce where you are.
+  const shownStep = useRef(d.step);
+  useEffect(() => {
+    if (shownStep.current === d.step) return;
+    shownStep.current = d.step;
+    requestAnimationFrame(() => document.querySelector<HTMLElement>('[data-step-heading]')?.focus());
+  }, [d.step]);
   const set = (patch: Partial<Draft>) => {
     setError(undefined);
     setD((x) => ({ ...x, ...patch }));
@@ -199,7 +207,7 @@ export function TriagePanel({ i, open, onClose }: { i: Incident; open: boolean; 
 
       {d.step === 0 && (
         <div className={s.stepBody}>
-          <h3 className="t-title-medium">What type of incident is this?</h3>
+          <h3 className={`t-title-medium ${s.stepHeading}`} tabIndex={-1} data-step-heading>What type of incident is this?</h3>
           <p className={`t-body-small ${s.chip}`}>
             Reporter chose: <strong>{i.reporterCategory}</strong>
           </p>
@@ -227,7 +235,7 @@ export function TriagePanel({ i, open, onClose }: { i: Incident; open: boolean; 
 
       {d.step === 1 && (
         <div className={s.stepBody}>
-          <h3 className="t-title-medium">How severe is it?</h3>
+          <h3 className={`t-title-medium ${s.stepHeading}`} tabIndex={-1} data-step-heading>How severe is it?</h3>
           {aiSev && (
             <AISuggestion field="Severity" value={aiSev.value} reason={aiSev.reason} confidence={aiSev.confidence}>
               {aiLine('severity', d.severity)}
@@ -266,7 +274,7 @@ export function TriagePanel({ i, open, onClose }: { i: Incident; open: boolean; 
 
       {d.step === 2 && (
         <div className={s.stepBody}>
-          <h3 className="t-title-medium">Who will investigate?</h3>
+          <h3 className={`t-title-medium ${s.stepHeading}`} tabIndex={-1} data-step-heading>Who will investigate?</h3>
           <p className={`t-body-small ${s.muted}`}>Only risk &amp; compliance officers can investigate. Open cases help you balance the workload.</p>
           <RadioGroup
             legend="Investigator"
@@ -285,7 +293,7 @@ export function TriagePanel({ i, open, onClose }: { i: Incident; open: boolean; 
 
       {d.step === 3 && (
         <div className={s.stepBody}>
-          <h3 className="t-title-medium">Check and confirm</h3>
+          <h3 className={`t-title-medium ${s.stepHeading}`} tabIndex={-1} data-step-heading>Check and confirm</h3>
           {error && <Alert status="error" compact title={error} />}
           <dl className={s.review}>
             {[

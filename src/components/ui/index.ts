@@ -11,3 +11,4 @@ export type { SortDir, TabDef, AIState } from './Data';
 export { Modal, Panel, Menu } from './Overlay';
 export type { MenuEntry } from './Overlay';
 export { FilterMenu } from './FilterMenu';
+export { useInlineFocus } from './useInlineFocus';

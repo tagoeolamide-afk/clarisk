@@ -1,6 +1,6 @@
 // T09 AI assistant: every suggestion is a draft with its reason and confidence. A person accepts, edits or rejects it,
 // and only then does anything reach the record, with their name and the time (D-012, TC07).
-import { useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { AISuggestion, Alert, Button, CountBadge, IconButton, Panel, RadioGroup, Textarea } from '../../components/ui';
 import { Icon } from '../../components/icon/Icon';
@@ -17,7 +17,24 @@ const rejectReasons = ['Not accurate', 'Not relevant', 'Duplicate', 'Other'];
 const categories: Category[] = ['Operational', 'Cybersecurity', 'Fraud', 'Internal control', 'Customer complaint', 'Compliance'];
 const severities: Severity[] = ['Low', 'Medium', 'High', 'Critical'];
 
-export function AIAssistant({ i, open, docked, onClose }: { i: Incident; open: boolean; docked: boolean; onClose: () => void }) {
+export function AIAssistant({ i, open, docked, onClose: close }: { i: Incident; open: boolean; docked: boolean; onClose: () => void }) {
+  // Keyboard: the docked panel takes focus when it opens (its trigger card is replaced by it), and closing it
+  // returns focus to the "Open AI assistant" button, so a keyboard user never lands back at the top of the page.
+  const heading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    if (docked && open) heading.current?.focus();
+  }, [docked, open]);
+  const onClose = () => {
+    close();
+    // The trigger card renders again after the URL updates; wait for it (a few frames at most).
+    let tries = 0;
+    const back = () => {
+      const el = document.querySelector<HTMLElement>('[data-ai-trigger]');
+      if (el) el.focus();
+      else if (tries++ < 20) requestAnimationFrame(back);
+    };
+    requestAnimationFrame(back);
+  };
   const waiting = i.ai.filter((x) => x.state === 'awaiting').sort((a, b) => order.indexOf(a.field) - order.indexOf(b.field));
   const reviewed = i.ai.filter((x) => x.state !== 'awaiting').sort((a, b) => (a.decidedAt ?? '').localeCompare(b.decidedAt ?? ''));
 
@@ -71,7 +88,7 @@ export function AIAssistant({ i, open, docked, onClose }: { i: Incident; open: b
   return (
     <aside className={s.dock} aria-labelledby="ai-dock-title">
       <header className={s.dockHead}>
-        <h2 id="ai-dock-title" className="t-title-medium">
+        <h2 id="ai-dock-title" ref={heading} tabIndex={-1} className={`t-title-medium ${s.dockTitle}`}>
           {title}
         </h2>
         <IconButton icon="Close" size="sm" label="Close AI assistant" onClick={onClose} />

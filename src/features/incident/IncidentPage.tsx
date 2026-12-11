@@ -148,7 +148,7 @@ export function IncidentPage() {
               ? `${waiting} ${waiting === 1 ? 'suggestion is' : 'suggestions are'} waiting for your review. Nothing is applied until you confirm it.`
               : 'Every suggestion has been reviewed. Open the assistant to see what was decided.'}
           </p>
-          <button type="button" className={`t-label-medium ${s.linkBtn}`} onClick={() => setParam('ai', '1')}>
+          <button type="button" data-ai-trigger className={`t-label-medium ${s.linkBtn}`} onClick={() => setParam('ai', '1')}>
             Open AI assistant
           </button>
         </div>

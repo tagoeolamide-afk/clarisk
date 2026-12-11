@@ -164,3 +164,6 @@
   gap: var(--spacing-150);
   margin: 0;
 }
+
+/* Focus moves here when the step changes; it is not a control, so no ring. */
+.stepHeading:focus { outline: none; }
